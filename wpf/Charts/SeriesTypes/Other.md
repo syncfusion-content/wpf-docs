@@ -186,6 +186,97 @@ The default appearance of the outlier symbol can be customized by using the [`Ou
 
 ![ WPF Box and Whisker Chart with Outlier Symbol](Series_images/wpf-box-and-whisker-chart-with-outlier.png)
 
+## Violin Chart
+
+[ViolinSeries]() plots a violin-shaped density curve to show the distribution of the dataset and similar to a [BoxAndWhisker](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) chart.
+The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother curve. By default SmoothingFactor value is `0.5`. The valid range is 0.0 to 1.0.
+
+The following code illustrates how to define the violinseries in the chart.
+
+{% tabs %}
+
+{% highlight xaml %}
+
+<chart:ViolinSeries ItemsSource="{Binding ViolinData}"
+    XBindingPath="Department"
+    YBindingPath="Age">
+</chart:ViolinSeries>
+
+{% endhighlight %}
+
+{% highlight c# %}
+
+ViolinSeries violin = new ViolinSeries();
+violin.ItemsSource = new ViolinViewModel().ViolinData;
+violin.XBindingPath = "Department";
+violin.YBindingPath = "Age";
+
+ViolinChart.Series.Add(violin);
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![WPF Violin Chart](Series_images/wpf-violin-chart.png)
+
+### Violin box plot mode
+
+The series box plotting mode can be changed by using the [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) property of [ViolinSeries](). The plotting mode of the series can be calculated as follows:
+
+* [Exclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N+1) * P (N count, P percentile), and the index value starts from 1 in the list.
+* [Inclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N−1) * P (N count, P percentile), and the index value starts from 0 in the list.
+* [Normal](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by splitting the list and getting the median values.
+
+N> By default, the  [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) property value is `Exclusive`.
+
+**Normal**
+
+The following code illustrates how to define the [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) value as Normal.
+
+{% tabs %}
+
+{% highlight xaml %}
+
+<chart:ViolinSeries BoxPlotMode="Normal"/>
+
+{% endhighlight %}
+
+{% highlight c# %}
+
+ViolinSeries violin = new ViolinSeries();
+violin.BoxPlotMode = BoxPlotMode.Normal;
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![WPF Violin Chart with Normal Mode](Series_images/wpf-violin-chart-normal-mode.png)
+
+### Show median and outlier
+
+The median values of a dataset can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). Outlier values can be displayed by enabling the [ShowOutlier]() property, which highlights data points that lie significantly above or below the rest of the dataset. By default, the [ShowOutlier]() property is set to `true`.
+
+The following code example demonstrates how to display the median value and disable outlier points in the ViolinSeries.
+
+{% tabs %}
+
+{% highlight xaml %}
+
+<chart:ViolinSeries ShowOutlier="False" ShowMedian="True" />
+{% endhighlight %}
+
+{% highlight c# %}
+
+ViolinSeries violin = new ViolinSeries();
+violin.ShowOutlier = false;
+violin.ShowMedian = true;
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![Hide Outlier Symbol and Median for Violin series in WPF Chart](Series_images/wpf-violin-chart-show-median-without-outlier.png)
+
 ## Waterfall Chart
 
 [`WaterfallSeries`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html) clarifies the cumulative effect of a set of provided positive and negative values. The series is represented by a rectangle and a connector between the rectangles.
