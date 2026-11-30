@@ -189,7 +189,7 @@ The default appearance of the outlier symbol can be customized by using the [`Ou
 ## Violin Chart
 
 [ViolinSeries]() plots a violin-shaped density curve to show the distribution of the dataset and similar to a [BoxAndWhisker](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) chart.
-The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother curve. By default SmoothingFactor value is `0.5`. The valid range is 0.0 to 1.0.
+The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother curve. By default `SmoothingFactor` value is `0.5`. The valid range is 0.0 to 1.0.
 
 The following code illustrates how to define the violinseries in the chart.
 
@@ -221,17 +221,17 @@ ViolinChart.Series.Add(violin);
 
 ### Violin box plot mode
 
-The series box plotting mode can be changed by using the [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) property of [ViolinSeries](). The plotting mode of the series can be calculated as follows:
+The series box plotting mode can be changed by using the [BoxPlotMode]() property of [ViolinSeries](). The plotting mode of the series can be calculated as follows:
 
 * [Exclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N+1) * P (N count, P percentile), and the index value starts from 1 in the list.
 * [Inclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N−1) * P (N count, P percentile), and the index value starts from 0 in the list.
 * [Normal](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by splitting the list and getting the median values.
 
-N> By default, the  [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) property value is `Exclusive`.
+N> By default, the  [BoxPlotMode]() property value is `Exclusive`.
 
 **Normal**
 
-The following code illustrates how to define the [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) value as Normal.
+The following code illustrates how to define the [BoxPlotMode]() value as Normal.
 
 {% tabs %}
 
