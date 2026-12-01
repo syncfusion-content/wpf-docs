@@ -110,7 +110,7 @@ series.ShowZeroBubbles = false;
     Interior="#4A4A4A" 
     ScatterHeight="4" 
     ScatterWidth="4" 
-    ItemsSource="{Binding data points}" 
+    ItemsSource="{Binding Data}" 
     XBindingPath="Eruptions"
     YBindingPath="WaitingTime">
 </chart:ScatterSeries>
@@ -121,7 +121,7 @@ series.ShowZeroBubbles = false;
 
 ScatterSeries series = new ScatterSeries()
 {
-    ItemsSource = new ViewModel().data points,
+    ItemsSource = new ViewModel().Data,
     XBindingPath = "Eruptions",
     YBindingPath = "WaitingTime",
     ScatterHeight = 4,
@@ -135,6 +135,46 @@ chart.Series.Add(series);
 {% endtabs %}
 
 ![WPF Scatter Chart](Series_images/wpf-scatter-chart.png)
+
+### Shape Type 
+
+The [`ShapeType`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ScatterSeries.html#Syncfusion_UI_Xaml_Charts_ScatterSeries_ShapeType) property is used to change the rendering shape of the scatter series using the [`ChartSymbol`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartSymbol.html) values. The available shapes are Cross, Diamond, Ellipse, Hexagon, InvertedTriangle, Pentagon, Plus, Rectangle, and Triangle. The default value is Ellipse.
+
+{% tabs %}
+
+{% highlight xaml %}
+
+<syncfusion:ScatterSeries 
+    ItemsSource="{Binding Data}"
+    XBindingPath="AdvertisingCost"
+    YBindingPath="Sales"
+    ShapeType="Triangle"
+    ScatterWidth="20"
+    ScatterHeight="20"   
+    Interior="#4C80AF">
+</syncfusion:ScatterSeries>
+
+{% endhighlight %}
+
+{% highlight c# %}
+
+ScatterSeries scatterSeries = new ScatterSeries()
+{
+    ItemsSource = ViewModel().Data,
+    XBindingPath = "AdvertisingCost",
+    YBindingPath = "Sales",
+    ShapeType = ShapeType.Triangle,
+    ScatterWidth = 20,
+    ScatterHeight = 20,
+    Interior = new SolidColorBrush(Color.FromArgb("#4C80AF"))
+};
+chart.Series.Add(scatterSeries);
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![WPF Scatter Chart](Series_images/wpf-scatter-shapetype.png)
 
 ## See also
 
