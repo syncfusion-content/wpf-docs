@@ -26,7 +26,7 @@ documentation: ug
 
 ## Prerequisites
 
-* Visual Studio 2026 or later with the **NuGet Package Manager** workload installed.
+* Visual Studio 2022,2026 or later with the **NuGet Package Manager** workload installed.
 * A WPF project that targets a Syncfusion-supported .NET version.
 * An active internet connection to reach the [nuget.org](https://www.nuget.org/) feed.
 * If you plan to use the CLI method, install the [.NET SDK](https://learn.microsoft.com/en-us/dotnet/core/sdk) matching your project target framework.
