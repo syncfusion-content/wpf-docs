@@ -253,6 +253,42 @@ chart3D.Series.Add(series);
 
 ![Scatter chart support in WPF 3D Chart](3D-Charts_images/Series/ScatterSeries3D.png)
 
+### Shape Type
+
+The `ShapeType` property is used to customize the rendering shape of the scatter points in a `ScatterSeries3D` using the [`ChartSymbol`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartSymbol.html) values. The available shapes are **Cross, Diamond, Hexagon, InvertedTriangle, Pentagon, Plus, Rectangle, Square, and Triangle**. The default value is **Square**.
+
+{% tabs %}
+
+{% highlight xaml %}
+
+<chart:ScatterSeries3D  
+    ItemsSource="{Binding DataPoints}" 
+    ShapeType = "Plus" 
+    XBindingPath="Year" 
+    YBindingPath="Germany">
+</chart:ScatterSeries3D>
+
+{% endhighlight %}
+
+{% highlight c# %}
+
+
+ScatterSeries3D series = new ScatterSeries3D()
+{
+    ItemsSource = new ViewModel().DataPoints,
+    XBindingPath = "Year",
+    YBindingPath = "Germany"
+    ShapeType = "Plus"
+};
+
+chart3D.Series.Add(series);
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![ScatterSeries3D Shape Types in WPF Chart](3D-Charts_images/Series/Scatter_ShapeType.png)
+
 ## Area Chart
 [`AreaSeries3D`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.AreaSeries3D.html#) is rendered using a collection of line segments connected to form a closed loop area, filled with the specified color.
 
