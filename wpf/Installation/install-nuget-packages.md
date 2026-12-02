@@ -14,14 +14,15 @@ documentation: ug
 
 | Project type | Minimum .NET version |
 | --- | --- |
-| .NET Framework WPF | .NET Framework 4.5 or later |
-| .NET (Core) WPF | .NET Core 3.1 / .NET 5 or later |
+| .NET Framework WPF | .NET Framework 4.6.2 or later |
+| .NET (Core) WPF | .NET Core 8 or later |
 
 ## Overview
 
 **NuGet** is a package management system for Visual Studio. It makes it easy to add, update, and remove external libraries in your application. Syncfusion publishes all WPF NuGet packages to [nuget.org](https://www.nuget.org/packages?q=Tags%3A%22wpf%22+syncfusion). The Syncfusion WPF NuGet packages can be used without installing the Syncfusion Essential Studio setup. You can simply consume the Syncfusion WPF NuGet packages in a WPF application to develop with the Syncfusion WPF components.
 
 > From v16.2.0.46 (2018 Volume 2 Service Pack 1) onwards, all Syncfusion WPF components are available as NuGet packages on nuget.org.
+
 
 ## Prerequisites
 
@@ -81,7 +82,7 @@ Follow the instructions below to use the `dotnet` CLI to install the Syncfusion 
 
 4. Run [dotnet restore](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-restore?tabs=netcore2x) to restore all packages listed in the application file.
 
-    > Restore is performed automatically by `dotnet build` and `dotnet run` in .NET Core 2.0 and later.
+    > Restore is performed automatically by `dotnet build` and `dotnet run` in .NET Core 8.0 and later.
 
 ## Installation using Package Manager Console
 
