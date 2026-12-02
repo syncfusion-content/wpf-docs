@@ -15,7 +15,7 @@ documentation: ug
 | Project type | Minimum .NET version |
 | --- | --- |
 | .NET Framework WPF | .NET Framework 4.6.2 or later |
-| .NET (Core) WPF | .NET Core 8 / .NET 9,10,11 or later |
+| .NET (Core) WPF | .NET Core 8 or later |
 
 ## Overview
 
@@ -26,7 +26,7 @@ documentation: ug
 
 ## Prerequisites
 
-* Visual Studio 2022,2026 or later with the **NuGet Package Manager** workload installed.
+* Visual Studio 2017 or later with the **NuGet Package Manager** workload installed.
 * A WPF project that targets a Syncfusion-supported .NET version.
 * An active internet connection to reach the [nuget.org](https://www.nuget.org/) feed.
 * If you plan to use the CLI method, install the [.NET SDK](https://learn.microsoft.com/en-us/dotnet/core/sdk) matching your project target framework.

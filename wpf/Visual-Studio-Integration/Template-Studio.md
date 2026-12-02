@@ -44,7 +44,7 @@ Create the Syncfusion® WPF project using the Visual Studio Project Template by 
 
 	![Syncfusion WPF project configuration wizard](Template-Studio-Images/WPF-4.png)
 
-	N> The installed location and GAC options will be available only after the Syncfusion® Essential WPF setup has been installed. Use the NuGet option instead of installing the Syncfusion® Essential WPF setup. Also, the GAC option will not be available when you choose .NET 8.0 or .NET 9.0 or .NET 10.0or .NET 11.0 from the project type option in Visual Studio.
+	N> The installed location and GAC options will be available only after the Syncfusion® Essential WPF setup has been installed. Use the NuGet option instead of installing the Syncfusion® Essential WPF setup. Also, the GAC option will not be available when you choose .NET 8.0 or .NET 9.0 or .NET 10.0 or .NET 11.0 from the project type option in Visual Studio.
 
 	I> Visual Basic language support is available in WPF Template Studio starting from version 25.1.35.
 
