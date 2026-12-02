@@ -752,6 +752,115 @@ chart.Series.Add(series1);
 
 N> The [`ChartTooltipBehavior`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html) is commonly used for all series to customize the tooltip. You can use the attached [`ChartTooltip`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltip.html#) properties in a series if you need to customize the appearance of the tooltip based on a particular series. Series-attached properties are considered as a high precedence.
 
+## Programmatically show or hide a tooltip
+
+The [`ChartTooltipBehavior`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html) provides methods to show or hide a tooltip from code behind.
+
+These methods support Cartesian typed series that use X and Y axes, such as line, area, column, bar, scatter, bubble, stacking, range, financial, statistical, histogram, and fast bitmap series. They do not support ErrorBarSeries, Polar, Radar, Pie, Doughnut, Funnel, Pyramid, or 3D chart series.
+
+### Show
+
+Use `Show(ChartSeriesBase, Point)` method to show the tooltip for a specific series.
+
+* `series` - The series whose tooltip should be displayed. Its `ShowTooltip` property must be `true`.
+* `point` - The plot-area location of the data point. Convert the X and Y values to plot-area coordinates with `ValueToPoint`.
+* The method returns `true` when the tooltip is shown or scheduled by `InitialShowDelay`; otherwise, it returns `false`.
+
+{% tabs %}
+
+{% highlight xaml %}
+
+ <chart:SfChart x:Name="chart">
+    <!-- code omitted for brevity -->
+    <chart:SfChart.Behaviors>
+        <chart:ChartTooltipBehavior x:Name="chartTooltipBehavior"/>
+    </chart:SfChart.Behaviors>
+ </chart:SfChart>
+
+{% endhighlight %}
+
+{% highlight c# %}
+
+SfChart chart = new SfChart();
+// code omitted for brevity
+ChartTooltipBehavior chartTooltipBehavior = new ChartTooltipBehavior();
+chart.Behaviors.Add(chartTooltipBehavior);
+
+ViewModel viewModel = new ViewModel();
+ChartData dataPoint = viewModel.Data[0];
+
+double xPoint = chart.ValueToPoint(chart.PrimaryAxis, dataPoint.XValue);
+double yPoint = chart.ValueToPoint(chart.SecondaryAxis, dataPoint.YValue);
+
+// Show the tooltip for the data point in the specified series.
+bool tooltipShown = chartTooltipBehavior.Show(columnSeries, new Point(xPoint, yPoint));
+
+{% endhighlight %}
+
+{% endtabs %}
+
+In this example, the series is bound to the view model's `Data` collection with `XBindingPath="XValue"` and `YBindingPath="YValue"`. A minimal view model and data item can be defined as follows:
+
+{% highlight c# %}
+
+public class ChartData
+{
+    public double XValue { get; set; }
+    public double YValue { get; set; }
+}
+
+public class ViewModel
+{
+    public List<ChartData> Data { get; set; } = new List<ChartData>
+    {
+        new ChartData { XValue = 1, YValue = 20 },
+        new ChartData { XValue = 2, YValue = 30 }
+    };
+}
+
+{% endhighlight %}
+
+For transposed series, such as `BarSeries`, pass `Point.X` and `Point.Y` in the same way as for other series. The behavior swaps the coordinates internally.
+
+Use `Show(double, double)` method to show a tooltip without specifying a series. The method shows the tooltip for the top-most visible series that contains a data point at the location.
+
+{% tabs %}
+
+{% highlight c# %}
+
+ChartData dataPoint = viewModel.Data[0];
+double xPoint = chart.ValueToPoint(chart.PrimaryAxis, dataPoint.XValue);
+double yPoint = chart.ValueToPoint(chart.SecondaryAxis, dataPoint.YValue);
+
+// Show the tooltip for the top-most series containing a data point at this location.
+bool tooltipShown = chartTooltipBehavior.Show(xPoint, yPoint);
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> Call the `Show` methods after the chart is loaded. The location must contain a visible data point, and the series must have `ShowTooltip` set to `true`. If the location has no data point, the chart is not loaded, or the series is not part of the chart, the method returns `false`. Use `Show(series, point)` when overlapping series require a specific tooltip.
+
+T> The existing `ShowDuration`, `InitialShowDelay`, `EnableAnimation`, `TooltipTemplate`, and tooltip alignment settings apply to programmatically displayed tooltips in the same way as hover tooltips.
+
+The Y value passed to `ValueToPoint` differs for some series:
+
+* For 100% stacking series, pass the cumulative percentage value, not the raw view-model Y value.
+* For `HistogramSeries`, pass a location inside the bin, such as the bin center X and bin frequency Y. Convert the bin values with `ValueToPoint`.
+
+### Hide
+
+Use the `Hide` method to remove the tooltip currently displayed in the chart and stop its timers.
+
+{% highlight c# %}
+
+// Hide the currently displayed tooltip.
+chartTooltipBehavior.Hide();
+
+{% endhighlight %}
+
+N> The tooltip is automatically dismissed after `ShowDuration`. Calling `Hide` when no tooltip is displayed does not cause an error.
+
 ## See also
 
 * [`How to position tooltip relative to mouse pointer in WPF Charts`](https://support.syncfusion.com/kb/article/10946/how-to-position-tooltip-relative-to-mouse-pointer-in-wpf-charts)
