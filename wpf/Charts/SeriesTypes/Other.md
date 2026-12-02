@@ -188,10 +188,11 @@ The default appearance of the outlier symbol can be customized by using the [`Ou
 
 ## Violin Chart
 
-[ViolinSeries]() plots a violin-shaped density curve to show the distribution of the dataset and similar to a [BoxAndWhisker](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) chart.
-The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother curve. By default `SmoothingFactor` value is `0.5`. The valid range is 0.0 to 1.0.
+[ViolinSeries]() plots a violin-shaped density curve to show the distribution of the dataset. Similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html),  it shows the spread of data values and how the values are distributed within the dataset.
 
-The following code illustrates how to define the Violin series in the chart.
+The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother curve. By default, the `SmoothingFactor` value is `0.5`. The valid range is 0.0 to 1.0.
+
+The following code illustrates how to define the violin series in the chart.
 
 {% tabs %}
 
@@ -211,7 +212,7 @@ violin.ItemsSource = new ViolinViewModel().ViolinData;
 violin.XBindingPath = "Department";
 violin.YBindingPath = "Age";
 
-ViolinChart.Series.Add(violin);
+chart.Series.Add(violin);
 
 {% endhighlight %}
 
@@ -254,15 +255,16 @@ violin.BoxPlotMode = BoxPlotMode.Normal;
 
 ### Show median and outlier
 
-The median values of a dataset can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). Outlier values can be displayed by enabling the [ShowOutlier]() property, which highlights data points that lie significantly above or below the rest of the dataset. By default, the [ShowOutlier]() property is set to `true`.
+The median values of a dataset can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). The outlier values can be displayed by enabling the [ShowOutlier]() property, which highlights data points that lie significantly above or below the rest of the dataset. By default, the [ShowOutlier]() property is set to `true`.
 
-The following code example demonstrates how to display the median value and disable outlier points in the ViolinSeries.
+The following code example demonstrates how to display the median value and disable outlier points in the violin Series.
 
 {% tabs %}
 
 {% highlight xaml %}
 
 <chart:ViolinSeries ShowOutlier="False" ShowMedian="True" />
+
 {% endhighlight %}
 
 {% highlight c# %}
