@@ -188,9 +188,9 @@ The default appearance of the outlier symbol can be customized by using the [`Ou
 
 ## Violin Chart
 
-[ViolinSeries]() plots a violin-shaped density curve to show the distribution of the dataset. Similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html),  it shows the spread of data values and how the values are distributed within the dataset.
+[ViolinSeries]() plots a violin-shaped density curve that represents the distribution of data values. It is similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html)chart, but additionally visualizes the probability density of the data, making it easier to identify the distribution shape and data concentration.
 
-The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother curve. By default, the `SmoothingFactor` value is `0.5`. The valid range is 0.0 to 1.0.
+The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother density curve, while lower values retain more detail from the underlying distribution. The default value of `SmoothingFactor`is 0.5. The valid range is 0.0 to 1.0.
 
 The following code illustrates how to define the violin series in the chart.
 
@@ -220,15 +220,13 @@ chart.Series.Add(violin);
 
 ![WPF Violin Chart](Series_images/wpf-violin-chart.png)
 
-### Violin box plot mode
+### Configure the box plot mode in a violin chart
 
-The series box plotting mode can be changed by using the [BoxPlotMode]() property of [ViolinSeries](). The plotting mode of the series can be calculated as follows:
+The [BoxPlotMode]() property of [ViolinSeries]() determines how quartile values are calculated and displayed in the box plot. The supported box plot modes are as follows:
 
 * [Exclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N+1) * P (N count, P percentile), and the index value starts from 1 in the list.
 * [Inclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N−1) * P (N count, P percentile), and the index value starts from 0 in the list.
 * [Normal](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by splitting the list and getting the median values.
-
-N> By default, the  [BoxPlotMode]() property value is `Exclusive`.
 
 **Normal**
 
@@ -253,9 +251,11 @@ violin.BoxPlotMode = BoxPlotMode.Normal;
 
 ![WPF Violin Chart with Normal Mode](Series_images/wpf-violin-chart-normal-mode.png)
 
-### Show median and outlier
+### Show median and outliers
 
-The median values of a dataset can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). The outlier values can be displayed by enabling the [ShowOutlier]() property, which highlights data points that lie significantly above or below the rest of the dataset. By default, the [ShowOutlier]() property is set to `true`.
+The median shows the middle value of a dataset. The median value can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). By default, the [ShowMedian] property is set to `false`.
+
+Outliers are values that are much higher or lower than the other values in a dataset. Outlier values can be displayed by enabling the [ShowOutlier]() property. By default, the [ShowOutlier]() property is set to `true`.
 
 The following code example demonstrates how to display the median value and disable outlier points in the violin Series.
 
