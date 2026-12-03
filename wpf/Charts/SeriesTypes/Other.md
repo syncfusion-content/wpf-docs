@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Chart SDK
 
 # Other Types in WPF Charts
 
-## Box and Whisker Chart
+## Box and whisker chart
 
 [`BoxAndWhiskerSeries`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) plots a combination of rectangle and lines to show the distribution of the dataset. The following code illustrates how to define the series in the chart.
 
@@ -44,7 +44,7 @@ N> By default, the `BoxPlotMode` property value is Exclusive.
 
 N> You can refer to our [WPF Box and Whisker Chart](https://www.syncfusion.com/wpf-controls/charts/wpf-box-and-whisker-chart) feature tour page for its groundbreaking feature representations. You can also explore our [WPF Box and Whisker Chart example](https://github.com/syncfusion/wpf-demos/tree/master/chart/Views/Basic%20Charts/Box%20Plot) to know how to render and configure the box and whisker chart.
 
-**Customize the series Box mode**
+**Customize the series box mode**
 
 The series box plotting mode can be changed by using the [`BoxPlotMode`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) property of [`BoxAndWhiskerSeries`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html). The plotting mode of the series can be calculated as follows:
 
@@ -98,7 +98,7 @@ boxAndWhisker.BoxPlotMode = BoxPlotMode.Inclusive;
 
 ![WPF Box and Whisker Chart with Inclusive Mode](Series_images/wpf-box-and-whisker-chart-inclusive-mode.png)
 
-**ShowMedian**
+**Show median**
 
 The Median values of a given dataset are viewed by enabling the [`ShowMedian`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowMedian) property of [`BoxAndWhiskerSeries`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html). The following code illustrates how to enable the [`ShowMedian`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowMedian) property.
 
@@ -130,7 +130,7 @@ N> The median is calculated as follows:
 
 The outlier is used to display the outlier point that lies either below the lower whisker or above the upper whisker line and it is an observation that is numerically distant from the rest of the data.
 
-**ShowOutlier**
+**Show outlier**
 
 The outlier value in the box plot can be viewed by enabling the [`ShowOutlier`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowOutlier) property of [`BoxAndWhiskerSeries`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html). By default, the [`ShowOutlier`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowOutlier) value is `true`. The following code demonstrates how to disable the [`ShowOutlier`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowOutlier) property.
 
@@ -153,7 +153,7 @@ boxAndWhisker.ShowOutlier = false;
 
 ![Hide Outlier Symbol for Box and Whisker series in WPF Chart](Series_images/wpf-box-and-whisker-chart-without-outlier.png)
 
-**Outlier Template**
+**Outlier template**
 
 The default appearance of the outlier symbol can be customized by using the [`OutlierTemplate`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_OutlierTemplate) property of [`BoxAndWhiskerSeries`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html). The following code illustrates how to customize the outlier symbol.
 
@@ -186,7 +186,7 @@ The default appearance of the outlier symbol can be customized by using the [`Ou
 
 ![ WPF Box and Whisker Chart with Outlier Symbol](Series_images/wpf-box-and-whisker-chart-with-outlier.png)
 
-## Violin Chart
+## Violin chart
 
 [ViolinSeries]() plots a violin-shaped density curve that represents the distribution of data values. It is similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) chart, but additionally visualizes the probability density of the data, making it easier to identify the distribution shape and data concentration.
 
@@ -279,7 +279,7 @@ violin.ShowMedian = true;
 
 ![Hide Outlier Symbol and Median for Violin series in WPF Chart](Series_images/wpf-violin-chart-show-median-without-outlier.png)
 
-## Waterfall Chart
+## Waterfall chart
 
 [`WaterfallSeries`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html) clarifies the cumulative effect of a set of provided positive and negative values. The series is represented by a rectangle and a connector between the rectangles.
 
@@ -313,7 +313,7 @@ chart.Series.Add(waterfallSeries);
 
 ![WPF Waterfall Chart](Series_images/wpf-waterfall-chart.png)
 
-**SummarySegmentPath and SummarySegmentBrush**
+**Summarysegmentpath and summarysegmentbrush**
 
 [`SummaryBindingPath`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_SummaryBindingPath) gets or sets the string value that indicates the sum of previous segments in the series.
 
@@ -350,7 +350,7 @@ chart.Series.Add(waterfallSeries);
 
 ![WPF Waterfall Chart with Summary Segment](Series_images/wpf-waterfall-chart-segment.png)
 
-**NegativeSegmentBrush**
+**Negativesegmentbrush**
 
 The appearance of the negative segment can be changed by using the [`NegativeSegmentBrush`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_NegativeSegmentBrush) property of the series.
 
@@ -376,7 +376,7 @@ waterfallSeries.NegativeSegmentBrush = new SolidColorBrush(Colors.Red);
 
 ![WPF Waterfall Chart displays Negative Segment](Series_images/wpf-waterfall-chart-negative-segment.png)
 
-**AllowAutoSum**
+**Allowautosum**
 
 The summary segment calculation can be changed by using the [`AllowAutoSum`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_AllowAutoSum) property. By default, the property is `true`. When disabling this property, it renders the segment by using the Y value of the provided ItemsSource collection.
 
@@ -409,7 +409,7 @@ chart.Series.Add(waterfallSeries);
 
 ![WPF Waterfall Chart with Summary Segments](Series_images/wpf-waterfall-chart-with-summary.png)
 
-### ConnectorLine
+### Connectorline
 
 The connector line of the series can be enabled or disabled by using its [`ShowConnector`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_ShowConnector) line property. By default, the property value is `true`.
 
