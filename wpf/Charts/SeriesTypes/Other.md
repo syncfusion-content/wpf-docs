@@ -376,7 +376,7 @@ waterfallSeries.NegativeSegmentBrush = new SolidColorBrush(Colors.Red);
 
 ![WPF Waterfall Chart displays Negative Segment](Series_images/wpf-waterfall-chart-negative-segment.png)
 
-**Allowautosum**
+**AllowAutoSum**
 
 The summary segment calculation can be changed by using the [`AllowAutoSum`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_AllowAutoSum) property. By default, the property is `true`. When disabling this property, it renders the segment by using the Y value of the provided ItemsSource collection.
 
@@ -409,7 +409,7 @@ chart.Series.Add(waterfallSeries);
 
 ![WPF Waterfall Chart with Summary Segments](Series_images/wpf-waterfall-chart-with-summary.png)
 
-### Connectorline
+### Connector line
 
 The connector line of the series can be enabled or disabled by using its [`ShowConnector`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_ShowConnector) line property. By default, the property value is `true`.
 
