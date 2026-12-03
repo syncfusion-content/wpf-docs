@@ -253,20 +253,15 @@ chart3D.Series.Add(series);
 
 ![Scatter chart support in WPF 3D Chart](3D-Charts_images/Series/ScatterSeries3D.png)
 
-### Shape Type
+### Shape type
 
-The `ShapeType` property is used to customize the rendering shape of the scatter points in a `ScatterSeries3D` using the [`ChartSymbol`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartSymbol.html) values. The available shapes are **Cross, Diamond, Hexagon, InvertedTriangle, Pentagon, Plus, Rectangle, Square, and Triangle**. The default value is **Square**.
+The [`ShapeType`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ScatterSeries3D.html#Syncfusion_UI_Xaml_Charts_ScatterSeries3D_ShapeType) property is used to change the rendering shape of the scatter series. The available shapes are Cross, Diamond, Ellipse, Hexagon, InvertedTriangle, Pentagon, Plus, Square, Rectangle, and Triangle. The default value is **Square**.
 
 {% tabs %}
 
 {% highlight xaml %}
 
-<chart:ScatterSeries3D  
-    ItemsSource="{Binding DataPoints}" 
-    ShapeType = "Plus" 
-    XBindingPath="Year" 
-    YBindingPath="Germany">
-</chart:ScatterSeries3D>
+<chart:ScatterSeries3D ShapeType = "Plus"></chart:ScatterSeries3D>
 
 {% endhighlight %}
 
@@ -275,9 +270,6 @@ The `ShapeType` property is used to customize the rendering shape of the scatter
 
 ScatterSeries3D series = new ScatterSeries3D()
 {
-    ItemsSource = new ViewModel().DataPoints,
-    XBindingPath = "Year",
-    YBindingPath = "Germany"
     ShapeType = "Plus"
 };
 
