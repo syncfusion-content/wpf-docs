@@ -253,9 +253,9 @@ violin.BoxPlotMode = BoxPlotMode.Normal;
 
 ### Show median and outliers
 
-The median shows the middle value of a dataset. The median value can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). By default, the [ShowMedian] property is set to `false`.
+The median represents the middle value in a dataset. It can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). By default, the [ShowMedian] property is set to `false`.
 
-Outliers are values that are much higher or lower than the other values in a dataset. Outlier values can be displayed by enabling the [ShowOutlier]() property. By default, the [ShowOutlier]() property is set to `true`.
+An outlier is a value that lies either below the lower whisker or above the upper whisker line. It is an observation that is numerically distant from the rest of the data. Outlier values can be displayed by enabling the [ShowOutlier]() property of [ViolinSeries](). By default, the [ShowOutlier]() value is `true`.
 
 The following code example demonstrates how to display the median value and disable outlier points in the violin Series.
 
@@ -313,7 +313,7 @@ chart.Series.Add(waterfallSeries);
 
 ![WPF Waterfall Chart](Series_images/wpf-waterfall-chart.png)
 
-**Summarysegmentpath and summarysegmentbrush**
+**SummarySegmentPath and SummarySegmentBrush**
 
 [`SummaryBindingPath`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_SummaryBindingPath) gets or sets the string value that indicates the sum of previous segments in the series.
 
@@ -350,7 +350,7 @@ chart.Series.Add(waterfallSeries);
 
 ![WPF Waterfall Chart with Summary Segment](Series_images/wpf-waterfall-chart-segment.png)
 
-**Negativesegmentbrush**
+**Negative segment brush**
 
 The appearance of the negative segment can be changed by using the [`NegativeSegmentBrush`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.WaterfallSeries.html#Syncfusion_UI_Xaml_Charts_WaterfallSeries_NegativeSegmentBrush) property of the series.
 
