@@ -188,7 +188,7 @@ The default appearance of the outlier symbol can be customized by using the [`Ou
 
 ## Violin Chart
 
-[ViolinSeries]() plots a violin-shaped density curve that represents the distribution of data values. It is similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html)chart, but additionally visualizes the probability density of the data, making it easier to identify the distribution shape and data concentration.
+[ViolinSeries]() plots a violin-shaped density curve that represents the distribution of data values. It is similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) chart, but additionally visualizes the probability density of the data, making it easier to identify the distribution shape and data concentration.
 
 The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother density curve, while lower values retain more detail from the underlying distribution. The default value of `SmoothingFactor`is 0.5. The valid range is 0.0 to 1.0.
 
