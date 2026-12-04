@@ -76,6 +76,7 @@ To use the Command Binding support in an application, follow these steps:
     </shared:MenuItemAdv>
 </shared:MenuAdv>
 
+
 {% endhighlight %}
 
 {% highlight C# %}
