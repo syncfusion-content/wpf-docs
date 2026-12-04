@@ -9,12 +9,13 @@ documentation: ug
 
 # Overview of the Syncfusion<sup>®</sup> .NET CLI for WPF
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> .NET CLI (`sfdotnet`) is a cross-platform command line tool that creates WPF projects, manages Syncfusion<sup style="font-size:70%">&reg;</sup> WPF NuGet packages from a terminal. After you install the CLI, you can run `sfdotnet` with no arguments to open an interactive menu, or run a direct command such as `sfdotnet new wpf` for scripted, prompt-free creation.
+The Syncfusion<sup style="font-size:70%">&reg;</sup> .NET CLI (`sfdotnet`) is a cross-platform command line tool that creates WPF projects, manages Syncfusion<sup style="font-size:70%">&reg;</sup> WPF NuGet packages, registers licenses, and configures AI integrations from a terminal. After you install the CLI, you can run `sfdotnet` with no arguments to open an interactive menu, or run a direct command such as `sfdotnet new wpf` for scripted, prompt-free creation.
 
 You can use the CLI to perform the following actions:
 
 * Create a blank WPF app, or an app containing generated Syncfusion<sup style="font-size:70%">&reg;</sup> control samples. For details, refer to [Create a WPF project](/wpf/dotnet-cli/create-project).
 * Add or update Syncfusion<sup style="font-size:70%">&reg;</sup> WPF NuGet package references in an existing project. For details, refer to [Manage packages](/wpf/dotnet-cli/manage-packages).
+* Activate Syncfusion<sup style="font-size:70%">&reg;</sup> licenses for the controls used in a sample, and view installed licenses. For details, refer to [License activation](/wpf/dotnet-cli/licensing).
 * Configure an official Syncfusion<sup style="font-size:70%">&reg;</sup> Model Context Protocol (MCP) server for AI coding clients. For details, refer to [MCP configuration](/wpf/dotnet-cli/configure-mcp).
 * Install official Syncfusion<sup style="font-size:70%">&reg;</sup> component skills for AI agents. For details, refer to [AI skills installation](/wpf/dotnet-cli/install-skills).
 
@@ -25,6 +26,7 @@ This documentation covers the WPF platform.
 * [.NET SDK](https://dotnet.microsoft.com/download). The SDK selected through `PATH` takes precedence, with the running .NET installation as a fallback.
 * On Windows, the **.NET desktop development** workload for building and running WPF applications. On Linux and macOS, use `--post-action generate` for portable source generation.
 * An internet connection so package operations can reach [nuget.org](https://www.nuget.org).
+* A Syncfusion<sup style="font-size:70%">&reg;</sup> account to activate licenses. Sign in is performed through the browser during license activation.
 
 N> Syncfusion<sup style="font-size:70%">&reg;</sup> packages resolve from the official nuget.org feed, `https://api.nuget.org/v3/index.json`. The CLI accepts only this source through `--source`.
 
@@ -93,6 +95,10 @@ Run `sfdotnet` in an interactive terminal to open the main menu. The menu shows 
 | `sfdotnet list wpf packages` | List available packages | [Manage packages](/wpf/dotnet-cli/manage-packages) |
 | `sfdotnet list wpf installed` | List installed packages in an existing project | [Manage packages](/wpf/dotnet-cli/manage-packages) |
 | `sfdotnet search <text> --framework wpf` | Search the WPF package catalog | [Manage packages](/wpf/dotnet-cli/manage-packages) |
+| `sfdotnet login` | Sign in to Syncfusion through the browser | [License activation](/wpf/dotnet-cli/licensing) |
+| `sfdotnet logout` | Sign out and clear the local session | [License activation](/wpf/dotnet-cli/licensing) |
+| `sfdotnet license activate` | Download the license for the project's packages and register it in the project's startup code | [License activation](/wpf/dotnet-cli/licensing) |
+| `sfdotnet license view` | Show the licenses cached for the project (no network call) | [License activation](/wpf/dotnet-cli/licensing) |
 | `sfdotnet mcp init wpf` | Setup Model Context Protocol (MCP) | [MCP configuration](/wpf/dotnet-cli/configure-mcp) |
 | `sfdotnet skills install wpf` | Add component skills to AI Agent | [AI skills installation](/wpf/dotnet-cli/install-skills) |
 | `sfdotnet info` | View CLI information | |
