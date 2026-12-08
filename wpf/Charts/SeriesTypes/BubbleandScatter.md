@@ -138,7 +138,7 @@ chart.Series.Add(series);
 
 ### Shape type 
 
-The [`ShapeType`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ScatterSeries.html#Syncfusion_UI_Xaml_Charts_ScatterSeries_ShapeType) property is used to change the rendering shape of the scatter series. The available shapes are Cross, Diamond, Ellipse, Hexagon, InvertedTriangle, Pentagon, Plus, Square, Rectangle, and Triangle. The default value is **Ellipse**.
+The `ShapeType` property is used to change the rendering shape of the scatter series. The available shapes are Cross, Diamond, Ellipse, Hexagon, InvertedTriangle, Pentagon, Plus, Square, Rectangle, and Triangle. The default value is **Ellipse**.
 
 {% tabs %}
 
