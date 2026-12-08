@@ -23,7 +23,7 @@ This documentation covers the WPF platform.
 
 ## Prerequisites
 
-* [.NET SDK](https://dotnet.microsoft.com/download). The SDK selected through `PATH` takes precedence, with the running .NET installation as a fallback.
+* [.NET SDK](https://dotnet.microsoft.com/en-us/download). The SDK selected through `PATH` takes precedence, with the running .NET installation as a fallback.
 * On Windows, the **.NET desktop development** workload for building and running WPF applications. On Linux and macOS, use `--post-action generate` for portable source generation.
 * An internet connection so package operations can reach [nuget.org](https://www.nuget.org).
 * A Syncfusion<sup style="font-size:70%">&reg;</sup> account to activate licenses. Sign in is performed through the browser during license activation.

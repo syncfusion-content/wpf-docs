@@ -82,4 +82,5 @@ No. Skills installation requires no Syncfusion<sup style="font-size:70%">&reg;</
 
 * [MCP configuration](/wpf/dotnet-cli/configure-mcp)
 * [Create a WPF project](/wpf/dotnet-cli/create-project)
+* [License activation](/wpf/dotnet-cli/licensing)
 * [Syncfusion WPF controls](https://www.syncfusion.com/wpf-ui-controls)
