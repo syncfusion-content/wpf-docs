@@ -756,7 +756,7 @@ N> The [`ChartTooltipBehavior`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI
 
 The [`ChartTooltipBehavior`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html) provides methods to show or hide a tooltip from code behind.
 
-These methods support Cartesian typed series that use X and Y axes, such as line, area, column, bar, scatter, bubble, stacking, range, financial, statistical, histogram, and fast bitmap series. They do not support ErrorBarSeries, Polar, Radar, Pie, Doughnut, Funnel, Pyramid, or 3D chart series.
+These methods support Cartesian typed series that use X and Y axes, such as line, area, column, bar, scatter, bubble, stacking, range, financial, statistical, histogram, and fast bitmap series. They do not support ErrorBarSeries, Polar, Radar, Pie, Doughnut, Funnel, Pyramid series.
 
 ### Show
 
