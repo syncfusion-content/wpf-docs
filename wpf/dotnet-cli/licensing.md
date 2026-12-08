@@ -51,9 +51,15 @@ After signing out, the next license operation prompts you to sign in again. Sign
 
 3. Under **License management**, select **Activate license**.
 
+![Activate license option in the Syncfusion .NET CLI](images/cli-activate-license.png)
+
 4. If you are not signed in, the CLI opens your default browser to the Syncfusion<sup style="font-size:70%">&reg;</sup> sign-in page. Complete sign in with your Syncfusion<sup style="font-size:70%">&reg;</sup> account.
 
+![Syncfusion sign-in page in the browser](images/cli-license-sign-in.png)
+
 5. After sign in, the CLI checks your entitlements, downloads the matching keys for the Syncfusion<sup style="font-size:70%">&reg;</sup> controls in the sample, and registers the keys in the project's startup code.
+
+![License registered successfully in the Syncfusion .NET CLI](images/cli-license-registered.png)
 
 6. Rebuild the application so the newly registered license is applied.
 
@@ -117,7 +123,11 @@ sfdotnet license view
 
 The command reads the cached metadata, lists each product, the license type, the status, and the expiry date, and warns when a Syncfusion<sup style="font-size:70%">&reg;</sup> package in the project is not covered.
 
+![View installed licenses in the Syncfusion .NET CLI](images/cli-view-installed-license-menu.png)
+
 The cached output reports the registered email, platform, major version, and one row per product.
+
+![Installed license details in the Syncfusion .NET CLI](images/cli-view-installed-license.png)
 
 ## License options
 
