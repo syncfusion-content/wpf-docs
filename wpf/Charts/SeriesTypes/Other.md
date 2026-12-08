@@ -220,9 +220,9 @@ chart.Series.Add(violin);
 
 ![WPF Violin Chart](Series_images/wpf-violin-chart.png)
 
-### Configure the box plot mode in a violin chart
+### Configure the plot mode in a violin chart
 
-The [BoxPlotMode]() property of [ViolinSeries]() determines how quartile values are calculated and displayed in the box plot. The supported box plot modes are as follows:
+The [BoxPlotMode]() property of [ViolinSeries]() determines how quartile values are calculated and displayed in the box plot. The supported plot modes are as follows:
 
 * [Exclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N+1) * P (N count, P percentile), and the index value starts from 1 in the list.
 * [Inclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N−1) * P (N count, P percentile), and the index value starts from 0 in the list.
