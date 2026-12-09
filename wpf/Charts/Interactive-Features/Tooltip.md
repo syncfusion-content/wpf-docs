@@ -768,17 +768,6 @@ Use `Show(ChartSeriesBase, Point)` method to show the tooltip for a specific ser
 
 {% tabs %}
 
-{% highlight xaml %}
-
- <chart:SfChart x:Name="chart">
-    <!-- code omitted for brevity -->
-    <chart:SfChart.Behaviors>
-        <chart:ChartTooltipBehavior x:Name="chartTooltipBehavior"/>
-    </chart:SfChart.Behaviors>
- </chart:SfChart>
-
-{% endhighlight %}
-
 {% highlight c# %}
 
 SfChart chart = new SfChart();
@@ -801,6 +790,8 @@ bool tooltipShown = chartTooltipBehavior.Show(columnSeries, new Point(xPoint, yP
 
 In this example, the series is bound to the view model's `Data` collection with `XBindingPath="XValue"` and `YBindingPath="YValue"`. A minimal view model and data item can be defined as follows:
 
+{% tabs %}
+
 {% highlight c# %}
 
 public class ChartData
@@ -819,6 +810,8 @@ public class ViewModel
 }
 
 {% endhighlight %}
+
+{% endtabs %}
 
 For transposed series, such as `BarSeries`, pass `Point.X` and `Point.Y` in the same way as for other series. The behavior swaps the coordinates internally.
 
@@ -852,12 +845,16 @@ The Y value passed to `ValueToPoint` differs for some series:
 
 Use the `Hide` method to remove the tooltip currently displayed in the chart and stop its timers.
 
+{% tabs %}
+
 {% highlight c# %}
 
 // Hide the currently displayed tooltip.
 chartTooltipBehavior.Hide();
 
 {% endhighlight %}
+
+{% endtabs %}
 
 N> The tooltip is automatically dismissed after `ShowDuration`. Calling `Hide` when no tooltip is displayed does not cause an error.
 
