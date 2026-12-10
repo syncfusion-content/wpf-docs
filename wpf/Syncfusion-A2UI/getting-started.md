@@ -94,7 +94,7 @@ Create or open the WPF solution and select .NET 8, .NET 10, or .NET 11 as the ta
 {% endtabcontent %}
 {% endtabcontents %}
 
-> > The required Syncfusion® WPF control packages are restored with or referenced by the A2UI package according to its package dependencies. See [Supported Components](./supported-components) for the complete component catalog.
+> The required Syncfusion® WPF control packages are restored with or referenced by the A2UI package according to its package dependencies. See [Supported Components](./supported-components) for the complete component catalog.
 
 ## Register the A2UI service
 
