@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Supported Syncfusion® A2UI Components for WPF | Syncfusion®
-description: Reference guide to Basic, Extras, and Syncfusion® WPF A2UI renderers.
+description: Reference guide to all Syncfusion® A2UI for WPF adapters, grouped by category with A2UI component IDs and brief descriptions.
 control: A2UI Supported Components
 platform: wpf
 documentation: ug
@@ -9,127 +9,102 @@ documentation: ug
 
 # Supported Syncfusion® A2UI Components for WPF
 
-The WPF A2UI renderer registry includes **18 Basic renderers**, **5 Extras renderers**, and **48 Syncfusion® WPF renderers**. Use the component ID shown below as the `component` value in an A2UI `updateComponents` message.
+The `Syncfusion.A2UI.WPF` package includes **48 Syncfusion® WPF control adapters** and **23 basic A2UI catalog primitives** in one A2UI v0.9 catalog.
 
-The component registry and Core schema catalog are separate. See [Getting Started](./getting-started) for instructions to register schemas and render components.
+An agent can send these components in `createSurface` or `updateComponents` messages. `A2uiSurface` renders them through the platform host. Use the exact adapter ID from this page in the payload's `component` property. Supported properties and events vary by adapter.
 
-## Basic components
+See [Getting Started](./getting-started) to register the catalog and render a surface. The Composer sample shows how to author and preview A2UI messages.
 
-| Component ID | Description |
-| --- | --- |
-| `Text` | Displays text with supported text variants and Markdown formatting. |
-| `Image` | Displays an image. |
-| `Icon` | Displays an icon. |
-| `Video` | Displays video content. |
-| `AudioPlayer` | Provides audio playback controls. |
-| `Row` | Arranges child components horizontally. |
-| `Column` | Arranges child components vertically. |
-| `List` | Displays a list of child components. |
-| `Card` | Groups content in a card layout. |
-| `Tabs` | Displays content in tabbed sections. |
-| `Divider` | Displays a separator. |
-| `Modal` | Displays modal content. |
-| `Button` | Displays an interactive button. |
-| `TextField` | Accepts text input. |
-| `CheckBox` | Accepts a checked or unchecked value. |
-| `ChoicePicker` | Provides a choice selection input. |
-| `Slider` | Accepts a value from a range. |
-| `DateTimeInput` | Accepts a date and time value. |
-
-## Extras components
-
-| Component ID | Description |
-| --- | --- |
-| `ProgressBar` | Displays progress. |
-| `Alert` | Displays alert content. |
-| `Spinner` | Displays an indeterminate loading indicator. |
-| `Avatar` | Displays an avatar. |
-| `Tooltip` | Displays tooltip content. |
-
-## Syncfusion® WPF components
+## Syncfusion® WPF catalog
 
 ### Data and collections
 
 | Component ID | Description |
 | --- | --- |
-| `SyncfusionDataGrid` | Displays tabular data with supported grid properties and interactions. |
-| `SyncfusionCardView` | Displays data as cards. |
-| `SyncfusionPropertyGrid` | Displays and edits object properties. |
-| `SyncfusionTreeView` | Displays hierarchical data. |
-| `SyncfusionAccordion` | Displays collapsible content sections. |
-| `SyncfusionGantt` | Displays project tasks and timelines. |
-| `SyncfusionCheckListBox` | Displays selectable and checkable list items. |
+| `SyncfusionDataGrid` | Data grid for tabular rows, sorting, filtering, grouping, editing, selection, and column customization. |
+| `SyncfusionCardView` | Card-based data view with sorting, grouping, headers, orientation, and selection support. |
+| `SyncfusionPropertyGrid` | Displays and edits object properties with categorized groups, descriptions, validation, and property templates. |
+| `SyncfusionTreeView` | Hierarchical data view with expansion, selection, check boxes, drag-and-drop, and item templates. |
+| `SyncfusionAccordion` | Collapsible content sections with single or multiple expansion modes, selection, headers, and item templates. |
+| `SyncfusionGantt` | Project task view for schedules, tasks, resources, dependencies, strip lines, selection, and timeline visualization. |
+| `SyncfusionCheckListBox` | Checkable list for selectable items, grouping, sorting, templates, drag-and-drop, and select-all behavior. |
 
 ### Charts and visualization
 
 | Component ID | Description |
 | --- | --- |
-| `SyncfusionCartesianChart` | Displays Cartesian chart series. |
-| `SyncfusionChart3D` | Displays 3D chart series. |
-| `SyncfusionHeatMap` | Displays data in a heat map. |
-| `SyncfusionMap` | Displays map data. |
+| `SyncfusionCartesianChart` | Cartesian chart with multiple series types, axes, legends, annotations, tooltips, zooming, and trackball support. |
+| `SyncfusionChart3D` | 3D chart with supported column, bar, line, scatter, area, stacking, and pie presentations. |
+| `SyncfusionHeatMap` | Heat map for displaying matrix values through configurable rows, columns, labels, legends, and color mappings. |
+| `SyncfusionMap` | Map view for geographic shapes and layers with shape settings, labels, markers, and zoom support. |
+| `SyncfusionDiagram` | Diagram surface with nodes, connectors, groups, layouts, selection, rulers, page settings, and export support. |
 
 ### Inputs and editors
 
 | Component ID | Description |
 | --- | --- |
-| `SyncfusionButton` | Displays a Syncfusion® button. |
-| `SyncfusionTextBoxExt` | Displays a text box with supported watermark, value, and validation properties. |
-| `SyncfusionComboBox` | Provides a combo box input. |
-| `SyncfusionMaskedEdit` | Provides masked text input. |
-| `SyncfusionDomainUpDown` | Provides a domain up-down input. |
-| `SyncfusionCurrencyTextBox` | Provides currency-formatted numeric input. |
-| `SyncfusionIntegerTextBox` | Provides integer input. |
-| `SyncfusionColorPickerPalette` | Provides color selection. |
-| `SyncfusionDateTimeEdit` | Provides date and time editing. |
-| `SyncfusionDropDownButtonAdv` | Displays a drop-down button. |
-| `SyncfusionSplitButton` | Displays a split button. |
-| `SyncfusionRating` | Provides a rating input or display. |
-| `SyncfusionSyntaxEditor` | Displays a syntax editor. |
-| `SyncfusionImageEditor` | Displays an image editor. |
+| `SyncfusionButton` | Syncfusion® button with text, icons, size, checkable state, default action, and command support. |
+| `SyncfusionTextBoxExt` | Extended text box with watermark, value binding, validation, and template support. |
+| `SyncfusionComboBox` | Drop-down selection input with items, text and value fields, filtering, selection, and templates. |
+| `SyncfusionMaskedEdit` | Masked text input with mask patterns, validation, prompts, and formatted value binding. |
+| `SyncfusionDomainUpDown` | Text spinner for cycling through configured domain values with increment and selection support. |
+| `SyncfusionCurrencyTextBox` | Currency-formatted numeric input with range limits, decimal settings, culture, and spin controls. |
+| `SyncfusionIntegerTextBox` | Integer input with value binding, range limits, formatting, and validation support. |
+| `SyncfusionColorPickerPalette` | Palette-based color selector with standard, theme, custom, and recently used color panels. |
+| `SyncfusionDateTimeEdit` | Date and time editor with formatting, calendar pop-up, range limits, and value binding. |
+| `SyncfusionDropDownButtonAdv` | Drop-down button with text, icon, command, item collection, and pop-up content support. |
+| `SyncfusionSplitButton` | Split button with a primary action and drop-down item menu. |
+| `SyncfusionRating` | Rating input or display with precision, selectable values, symbols, and appearance settings. |
+| `SyncfusionRadialSlider` | Circular value selector with range, ticks, labels, pointer appearance, and value binding. |
+| `SyncfusionSyntaxEditor` | Text and code editor with syntax support, text operations, selection, and editor settings. |
+| `SyncfusionImageEditor` | Image editing control with image source, zoom, crop, annotation, and transform operations. |
 
 ### Calendar and scheduling
 
 | Component ID | Description |
 | --- | --- |
-| `SyncfusionCalendar` | Displays a calendar. |
-| `SyncfusionScheduler` | Displays and manages scheduled appointments. |
+| `SyncfusionCalendar` | Calendar view for date selection, navigation, headers, today actions, footers, week numbers, and disabled dates. |
+| `SyncfusionScheduler` | Event scheduler with day, week, month, timeline, and work-week views, appointments, resources, and reminders. |
 
 ### Layout and navigation
 
 | Component ID | Description |
 | --- | --- |
-| `SyncfusionTabControlExt` | Displays tabbed content. |
-| `SyncfusionTabNavigation` | Provides tab-based navigation. |
-| `SyncfusionToolBarAdv` | Displays a toolbar. |
-| `SyncfusionMenu` | Displays a menu. |
-| `SyncfusionRibbon` | Displays ribbon-style commands and tabs. |
-| `SyncfusionDocking` | Provides dockable panels. |
-| `SyncfusionNavigationDrawer` | Displays a navigation drawer. |
-| `SyncfusionNavigationPane` | Displays a navigation pane. |
-| `SyncfusionRadialMenu` | Displays a radial menu. |
-| `SyncfusionRadialSlider` | Provides radial value selection. |
-| `SyncfusionTaskBar` | Displays task items. |
-| `SyncfusionSfTreeNavigator` | Provides tree-style navigation. |
+| `SyncfusionTabControlExt` | Tabbed content with tab placement, selection, close behavior, templates, and content binding. |
+| `SyncfusionTabNavigation` | Tab-based navigation for switching between hosted views and navigation items. |
+| `SyncfusionToolBarAdv` | Toolbar with configurable command items, separators, overflow behavior, templates, and alignment. |
+| `SyncfusionMenu` | Menu control with hierarchical items, commands, shortcuts, separators, icons, and templates. |
+| `SyncfusionRibbon` | Ribbon command surface with tabs, groups, application menu, and quick-access toolbar commands. |
+| `SyncfusionDocking` | Docking layout with dockable, floating, tabbed, and document panes. |
+| `SyncfusionNavigationDrawer` | Slide-in navigation drawer with header, item collection, selection, icons, and templates. |
+| `SyncfusionNavigationPane` | Navigation pane with expandable groups, navigation items, selection, icons, and templates. |
+| `SyncfusionRadialMenu` | Circular context menu with radial items, drill-down behavior, icons, and selection actions. |
+| `SyncfusionTaskBar` | Task-oriented layout for groups and task items with templates and command actions. |
+| `SyncfusionSfTreeNavigator` | Tree-style navigation with hierarchical items, expansion, selection, and item templates. |
 
 ### Display, feedback, and documents
 
 | Component ID | Description |
 | --- | --- |
-| `SyncfusionBusyIndicator` | Displays a busy indicator. |
-| `SyncfusionAvatar` | Displays an avatar view. |
-| `SyncfusionCircularProgressBar` | Displays circular progress. |
-| `SyncfusionStepProgressBar` | Displays progress through ordered steps. |
-| `SyncfusionDiagram` | Displays a diagram. |
-| `SyncfusionPdfViewer` | Displays PDF documents. |
-| `SyncfusionMarkdownViewer` | Displays Markdown content. |
+| `SyncfusionBusyIndicator` | Animated busy indicator with configurable label, animation type, speed, and content visibility. |
+| `SyncfusionAvatar` | Avatar view with initials, image, custom content, shape, size, and group source support. |
+| `SyncfusionCircularProgressBar` | Circular progress indicator with value, range, indeterminate state, segments, and appearance settings. |
+| `SyncfusionStepProgressBar` | Step progress indicator for ordered workflow items with labels, templates, selection, and status. |
+| `SyncfusionPdfViewer` | PDF document viewer with toolbar, page navigation, zoom, bookmarks, layers, redaction, and document source support. |
+| `SyncfusionMarkdownViewer` | Markdown viewer that renders headings, emphasis, lists, links, code blocks, and tables. |
 
 ### AI and windowing
 
 | Component ID | Description |
 | --- | --- |
-| `SyncfusionAiAssistView` | Displays an AI assist view. |
-| `SyncfusionChromelessWindow` | Displays a chromeless window-style surface. |
+| `SyncfusionAiAssistView` | Conversational AI interface with messages, suggestions, typing state, prompts, response tools, and toolbars. |
+| `SyncfusionChromelessWindow` | Chromeless window surface with configurable title bar, window controls, resize behavior, and content area. |
+
+## A2UI primitives
+
+The combined catalog includes 23 basic A2UI catalog primitives: `Text`, `Image`, `Icon`, `Video`, `AudioPlayer`, `Row`, `Column`, `List`, `Card`, `Tabs`, `Divider`, `Modal`, `Button`, `TextField`, `CheckBox`, `ChoicePicker`, `Slider`, `DateTimeInput`, `ProgressBar`, `Alert`, `Spinner`, `Avatar`, and `Tooltip`.
+
+These renderers can be composed with Syncfusion® adapters in the same surface. Use a unique component `id` for every component instance.
 
 ## See also
 

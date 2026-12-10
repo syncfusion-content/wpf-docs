@@ -1,7 +1,7 @@
 ---
 layout: post
 title: About Syncfusion® A2UI for WPF | Syncfusion®
-description: Learn about Syncfusion® A2UI for WPF and how it renders agent-driven user interfaces with Syncfusion® WPF controls.
+description: Learn about introduction of Syncfusion® A2UI for WPF and how it builds agent-driven user interfaces using Syncfusion® WPF controls.
 platform: wpf
 control: A2UI Overview
 documentation: ug
@@ -9,97 +9,112 @@ documentation: ug
 
 # About Syncfusion® A2UI for WPF
 
-The `Syncfusion® A2UI for WPF` package brings the [A2UI v0.9](https://a2ui.org/specification/v0.9-a2ui/) agent-to-UI protocol to WPF applications. It renders structured A2UI messages as native WPF and Syncfusion® controls, including DataGrid, charts, Scheduler, Diagram, Map, Gantt, editors, and navigation controls.
+The `Syncfusion® A2UI for WPF package` brings the [A2UI v0.9](https://a2ui.org/specification/v0.9-a2ui/) agent-to-UI protocol to WPF applications. It enables AI agents to dynamically generate rich, interactive desktop interfaces using Syncfusion® WPF controls. Instead of returning only plain text or HTML, an application can render functional controls such as [DataGrid](https://www.syncfusion.com/wpf-ui-controls/datagrid), [Chart](https://www.syncfusion.com/wpf-ui-controls/charts), [Scheduler](https://www.syncfusion.com/wpf-ui-controls/scheduler), [Diagram](https://www.syncfusion.com/wpf-ui-controls/diagram), Map, Gantt, editor, and navigation controls from structured A2UI messages.
+
+> The package is currently in **preview (beta)** and may undergo API enhancements before its first stable release. The underlying **A2UI v0.9 wire format** remains stable, with future updates expected to be additive and backward compatible.
 
 ## Prerequisites
 
 Before installing Syncfusion® A2UI for WPF, ensure you have:
 
-- A Windows WPF application targeting **.NET 8**, **.NET 10**, or **.NET 11**.
-- The `Syncfusion.A2UI.Core` protocol engine and the Core and Syncfusion® WPF assemblies required by the renderers. The WPF project declares these as assembly references, not NuGet `PackageReference` dependencies.
-- An [A2UI v0.9-compatible agent](https://a2ui.org/specification/v0.9-a2ui/) or another source of A2UI messages, such as `createSurface`, `updateComponents`, `updateDataModel`, and `deleteSurface`.
-- A registered Syncfusion® license key when required by the Syncfusion® controls used by the application.
-
-The WPF source project targets `net8.0-windows`, `net10.0-windows`, and `net11.0-windows`; the package version is `100.2.1`. Its assembly references do not declare versions or `HintPath` values. See [Getting Started](./getting-started) for setup details.
+- An existing **WPF application** targeting **.NET 8**, **.NET 10**, or **.NET 11** on Windows.
+- The companion [Syncfusion.A2UI.Core](https://www.nuget.org/packages/Syncfusion.A2UI.Core) runtime, a framework-independent protocol engine required by the WPF package.
+- The Syncfusion® WPF assemblies that back the controls the agent is expected to render. Make available only the assemblies required by the controls used in the application.
+- An [A2UI v0.9-compatible agent](https://a2ui.org/specification/v0.9-a2ui/) that emits messages conforming to the four-message lifecycle: `createSurface`, `updateComponents`, `updateDataModel`, and `deleteSurface`.
+- A registered Syncfusion® license key for the Syncfusion® WPF controls rendered by the application.
 
 ## What problem does it solve?
 
 Modern AI agents are expected to do more than return text. A user who asks "Show me last quarter's sales by region" expects an interactive chart, not a plain text table. A user who asks "Schedule a meeting with the design team next Tuesday" expects a calendar interface, not just a confirmation message.
 
-A2UI is an open protocol that allows an agent to describe a user interface declaratively through structured messages rather than generating platform-specific UI code.
+A2UI is an open protocol that uses a lightweight JSON-RPC–based message format. It allows AI agents to describe user interfaces declaratively rather than generating raw markup or platform-specific UI code.
 
-The host application processes A2UI messages with the platform-independent `MessageProcessor` from `Syncfusion.A2UI.Core` to build a `SurfaceModel`. The model contains a `SurfaceComponentsModel` for the component tree and a `DataModel` for surface data. The WPF `A2uiSurface` renders the component model as a WPF visual tree.
+The protocol defines four message types: `createSurface`, `updateComponents`, `updateDataModel`, and `deleteSurface`, along with a tree of named components. The host application processes these messages through the platform-independent `MessageProcessor` from `Syncfusion.A2UI.Core` to build a `SurfaceModel`, which is then rendered as UI.
 
 The `Syncfusion® A2UI for WPF` package provides the Syncfusion® implementation of the rendering layer:
 
-- Provides a WPF renderer registry and component schemas for the Syncfusion® catalog.
-- Maps supported component properties and writable bindings to WPF and Syncfusion® controls.
-- Refreshes rendered components when the component model or bound data changes.
-- Allows applications to compose the default renderers with custom WPF renderers.
+- Ships **48 Syncfusion® WPF control adapters** and **23 basic A2UI catalog primitives** that implement the A2UI component contract.
+- Validates incoming A2UI messages against predefined schemas and reports malformed agent output with clear errors.
+- Synchronizes data and user interactions between Syncfusion® controls and the A2UI `DataModel` automatically.
+- Renders AI-generated surfaces as native WPF controls and delivers a consistent desktop experience on Windows.
+- Offers a configurable rendering framework that allows developers to extend, customize, and integrate AI-driven experiences into existing WPF applications.
 
-The available component IDs and descriptions are listed in [Supported Components](./supported-components).
+As a result, AI agents can dynamically generate rich, interactive user experiences with controls such as **DataGrid**, **Chart**, **Scheduler**, **Diagram**, **Map**, **Gantt**, **Calendar**, **ComboBox**, **AI Assist View**, and more without requiring developers to manually create and connect each UI element.
 
 ## Core concepts
 
+Before diving into the end-to-end workflow, here are the terms used throughout this documentation.
+
 - **Agent**: An AI system that processes user requests and generates A2UI messages describing the required user interface.
-- **MessageProcessor**: The platform-independent `Syncfusion.A2UI.Core.Processing` runtime that processes A2UI messages and maintains surface state.
-- **SurfaceModel**: The Core model for a surface, containing its `SurfaceComponentsModel` and `DataModel`; `A2uiSurface` renders its components.
-- **SurfaceComponentsModel**: The component collection that `A2uiSurface` reads to build the visual tree.
-- **DataModel**: Reactive surface data used by components and supported writable bindings.
-- **Catalog**: Core schemas that define the component IDs and properties accepted during message processing. Core schemas are separate from WPF renderer registrations. The Syncfusion® schema catalog ID is `syncfusion-a2ui-catalog`.
-- **Renderer registry**: The WPF `WpfComponentRegistry` maps component IDs to WPF renderer implementations.
-- **Actions**: Supported component interactions can dispatch actions through the Core surface runtime. The WPF package does not provide agent communication or a separate client-action queue.
+- **MessageProcessor**: A platform-independent runtime (`Syncfusion.A2UI.Core`) that processes A2UI messages, manages UI state, supports data binding, and maintains surface information.
+- **SurfaceModel**: A logical user interface area generated by an AI agent. A surface contains one or more UI components that are rendered together.
+- **DataModel**: A reactive data store that maintains values used by generated UI elements and keeps the interface synchronized with application data.
+- **Catalog**: A registry that maps A2UI component definitions (for example, **SyncfusionDataGrid**, **SyncfusionCartesianChart**) to corresponding Core schemas and WPF renderers. Core schemas and WPF renderer registrations are separate.
+- **Actions**: User interactions generated from rendered components and sent back to the agent, enabling bidirectional communication between the user interface and the AI system. The wire envelope `{"event":{"name":..,"context":..}}` is a governed contract.
 
 ## How it works
 
+The following workflow illustrates how A2UI messages flow from an AI agent through a WPF application and are rendered as interactive Syncfusion® controls. This cycle continues as long as the surface remains active.
+
 1. The user sends a prompt to an A2UI v0.9-compatible agent.
-2. The agent emits A2UI messages.
-3. The host application processes the messages with a Core `MessageProcessor` configured with the required component schemas.
-4. Core builds or updates a `SurfaceModel`, its `SurfaceComponentsModel`, and its `DataModel`.
-5. The host assigns the model to `A2uiSurface`, which resolves components through `WpfComponentRegistry` and renders their views.
-6. Supported user input updates writable data bindings or dispatches actions through the Core surface runtime. Component and bound-data changes refresh the relevant rendered views on the WPF dispatcher.
+2. The agent emits a stream of A2UI v0.9 messages.
+3. The host app passes them to a `MessageProcessor` configured with the required Core component schemas.
+4. The processor validates each message and builds a `SurfaceModel`.
+5. The host assigns the renderer registry to `A2uiSurface`, which resolves the model components and renders them as a WPF control tree.
+6. The user interacts with the surface. Writable bindings and action handlers update the data model or dispatch an action to the agent, which can produce the next message stream.
 
 ## Who is it for?
 
-The package is for teams that want to combine AI-generated interfaces with the native experience and capabilities of Syncfusion® WPF controls.
+The package is for teams that want to combine the power of a generative AI agent with the native experience, accessibility, and feature depth of Syncfusion® WPF controls.
 
-- **Application builders** adding an agent-driven surface to an existing WPF application.
-- **Internal tooling teams** creating data exploration and workflow interfaces.
-- **Customer support and CRM teams** presenting interactive forms and reports.
-- **Syncfusion® WPF developers** who want supported components rendered from A2UI messages.
+- **Application builders** adding a conversational, AI-driven layer to an existing Syncfusion®-powered product.
+- **Internal tooling teams** giving non-developers a natural-language way to explore operational data through grids, charts, schedulers, and dashboards.
+- **Customer support and CRM teams** that need the agent to show real, interactive forms and reports, not just text suggestions.
+- **Anyone shipping Syncfusion® WPF UIs** who wants the same controls to be reachable from a chat surface, an MCP server, or an autonomous agent.
 
-Generated components use WPF or Syncfusion® WPF controls and follow WPF UI-thread requirements.
+Because each adapter renders a WPF control, generated surfaces inherit the capabilities of the underlying controls, including accessibility support, keyboard navigation, Windows desktop interactions, and native WPF behavior.
 
 ## What you get in the package
 
-- **Basic A2UI renderers**: `Text`, `Image`, `Icon`, `Video`, `AudioPlayer`, `Row`, `Column`, `List`, `Card`, `Tabs`, `Divider`, `Modal`, `Button`, `TextField`, `CheckBox`, `ChoicePicker`, `Slider`, and `DateTimeInput`.
-- **Extras renderers**: `ProgressBar`, `Alert`, `Spinner`, `Avatar`, and `Tooltip`.
-- **Syncfusion® WPF renderers**: 48 components covering data, charts, scheduling, editing, navigation, layout, visualization, and document viewing.
-- **Renderer registries**: `BasicCatalogFactory.Create()` in `Syncfusion.A2UI.WPF.Catalog` creates the Basic renderer registry. `SyncfusionWpfCatalogBuilder.BuildRegistry()` in `Syncfusion.A2UI.WPF.SyncfusionComponents` creates the Syncfusion® renderer registry. `WpfCatalogRegistryFactory.CreateDefault()` composes Basic, Extras, and Syncfusion® renderers; `WpfComponentRegistry` can be used to register custom renderers.
-- **Core schemas**: `SyncfusionCatalogFactory.Create()` returns a Core `Catalog` containing the Syncfusion® schemas. Add Basic schemas separately, for example with `Syncfusion.A2UI.Core.BasicCatalog.BasicCatalogFactory.Create()`; the WPF renderer registry does not register schemas with `MessageProcessor`. The WPF project does not define separate Core schema classes for its five Extras renderers, so the host catalog must contain schemas for any Extras IDs it processes.
-- **Markdown rendering**: `Syncfusion.A2UI.WPF.Markdown.BasicMarkdownRenderer` supports headings, bold, italic, inline code, and links. Applications can provide another `IA2uiMarkdownRenderer` implementation through `A2uiMarkdownContext.Renderer`.
-- **Reactive rendering**: `A2uiSurface` is a WPF `ContentControl` that renders its assigned `SurfaceModel`, observes component and bound-data changes, and performs refreshes on the WPF dispatcher.
-- **Hosting helper**: `Syncfusion.A2UI.WPF.Hosting.SurfaceHost` provides an optional renderer registry, `SynchronizationContext`-based invocation, and surface event hooks that the host can dispatch. It is separate from Core message processing and is not required by `A2uiSurface`.
+- **Basic A2UI catalog primitives**: 23 components consisting of the 18 A2UI v0.9 primitives and 5 WPF control renderers.
+  - **A2UI primitives**: `Column`, `Row`, `Text`, `Image`, `Icon`, `Divider`, `Card`, `Modal`, `Tabs`, `List`, `Button`, `TextField`, `CheckBox`, `Slider`, `ChoicePicker`, `DateTimeInput`, `AudioPlayer`, and `Video`.
+  - **WPF control renderers**: `ProgressBar`, `Alert`, `Spinner`, `Avatar`, and `Tooltip`.
+- **Syncfusion® WPF control adapters**: 48 components covering the Syncfusion® WPF suite, including:
+  - **Data Grid**, **CardView**, **PropertyGrid**, **TreeView**, **Accordion**, **Gantt**, and **CheckListBox** for tabular, hierarchical, property, and checklist data.
+  - **Chart**, **Chart3D**, **HeatMap**, and **Map** for data visualization.
+  - **Scheduler** and **Calendar** for scheduling and date selection.
+  - **Diagram** for nodes, connectors, and layout.
+  - **Inputs**: Button, TextBoxExt, ComboBox, MaskedEdit, DomainUpDown, CurrencyTextBox, IntegerTextBox, ColorPickerPalette, DateTimeEdit, DropDownButtonAdv, SplitButton, Rating, RadialSlider, and CheckListBox.
+  - **Editors and document viewers**: SyntaxEditor, ImageEditor, MarkdownViewer, and PdfViewer.
+  - **Layout and navigation**: TabControlExt, TabNavigation, ToolBarAdv, Menu, Ribbon, Docking, NavigationDrawer, NavigationPane, RadialMenu, and TaskBar.
+  - **Display and feedback**: BusyIndicator, Avatar, CircularProgressBar, StepProgressBar, and AI Assist View.
+- **WPF component registration**: `WpfCatalogRegistryFactory.CreateDefault()` creates the default WPF renderer registry. `SyncfusionWpfCatalogBuilder.BuildRegistry()` creates the Syncfusion® renderer registry.
+- **Schemas and strongly typed renderers**: Core schema definitions and renderer implementations provide a single source of truth for supported component properties and A2UI component IDs.
 
 ## When to use it and when not to use it
 
 Use `Syncfusion® A2UI for WPF` when:
 
-- You are building a WPF application and want to render supported A2UI components using WPF or Syncfusion® WPF controls.
-- Your host application processes A2UI messages with Core and assigns the resulting `SurfaceModel` to `A2uiSurface`.
-- You need supported property mapping, writable bindings, and renderer interactions.
+- You are building or already have a WPF application that uses Syncfusion® controls and want a chat or agent surface in front of it.
+- You want the agent to emit interactive Syncfusion® controls, such as grids, charts, schedulers, inputs, and gauges, rather than only static content or rendered markup.
+- You want runtime validation of agent messages against supported schemas.
+- You need bidirectional data binding so the agent can react to user interactions within the surface.
 
 Consider the base A2UI Core package when:
 
-- Your application uses a different UI framework.
-- You need the A2UI protocol engine but do not need the bundled WPF renderers.
+- You are prototyping and do not need the feature depth of Syncfusion® controls.
+- Your application uses a different UI framework or component library and you do not want to add Syncfusion® dependencies.
+- You need only the core A2UI protocol implementation and plan to provide your own component renderers.
 
 ## Need help?
 
+Two support channels are available while you integrate Syncfusion® A2UI for WPF:
+
 - [Syncfusion® Direct-Trac support](https://www.syncfusion.com/support/directtrac/incidents)
-- [Syncfusion® WPF forums](https://www.syncfusion.com/forums/wpf)
+- [Syncfusion® community forum](https://www.syncfusion.com/forums)
 
 ## See also
 
 - [Getting Started](./getting-started)
+- [Supported Components](./supported-components)
 - [A2UI v0.9 protocol](https://a2ui.org/specification/v0.9-a2ui/)
