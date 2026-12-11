@@ -20,6 +20,7 @@ Run `sfdotnet new`, or select **Create a new project** from the main menu. The W
 3. **Target framework:** Select the .NET version.
 
     * .NET 10 (`net10.0`), the default
+    * .NET 11 (`net11.0`)
     * .NET 9 (`net9.0`)
     * .NET 8 (`net8.0`)
     * .NET Framework 4.8 (`net48`)
@@ -140,7 +141,7 @@ In a CLI-generated project, yes. In an ordinary project, the command adds the Nu
 
 **Which .NET versions are supported?**
 
-.NET 10 (`net10.0`), .NET 9 (`net9.0`), .NET 8 (`net8.0`), .NET Framework 4.8 (`net48`), .NET Framework 4.7 (`net47`), and .NET Framework 4.6.2 (`net462`).
+.NET 10 (`net10.0`), .NET 11 (`net11.0`), .NET 9 (`net9.0`), .NET 8 (`net8.0`), .NET Framework 4.8 (`net48`), .NET Framework 4.7 (`net47`), and .NET Framework 4.6.2 (`net462`).
 
 **Can I add more controls after the project is created?**
 
@@ -149,5 +150,6 @@ Yes. Run `sfdotnet new wpf --control <control-id>` again with the additional con
 ## See also
 
 * [Manage packages](/wpf/dotnet-cli/manage-packages)
+* [License activation](/wpf/dotnet-cli/licensing)
 * [MCP configuration](/wpf/dotnet-cli/configure-mcp)
 * [AI skills installation](/wpf/dotnet-cli/install-skills)
