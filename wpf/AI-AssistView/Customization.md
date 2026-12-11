@@ -319,3 +319,105 @@ When set, the placeholder text is displayed until the user enters content in the
 {% endtabs %}
 
 ![InputPlaceHolderText feature in WPF AI AssistView control](aiassistview_images/wpf_aiassistview_inputplaceholdertext.png)
+
+## ShowScrollToBottomButton and ScrollToBottomButtonTemplate
+
+By using the ShowScrollToBottomButton, ScrollToBottomButtonTemplate, and CanAutoScrollToBottom properties, the SfAIAssistView provides an easy way for users to stay connected to the latest messages in a conversation. These properties help manage navigation within long chat threads by providing quick access to the newest message and controlling how the view responds when new messages arrive.
+
+The scroll-to-bottom button is automatically displayed when the conversation is scrollable and the user is viewing messages away from the bottom. Selecting the button scrolls the view to the latest message. The button's appearance can be customized using a template, while automatic scrolling behavior for newly added messages can be controlled through a separate property.
+
+### ShowScrollToBottomButton
+
+The ShowScrollToBottomButton property determines whether the scroll-to-bottom button is available in the SfAIAssistView. When enabled, the control automatically manages the visibility of the button based on the current scroll position and conversation state.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowScrollToBottomButton="True"
+                                   CanAutoScrollToBottom="True"/>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+### ScrollToBottomButtonTemplate
+
+The ScrollToBottomButtonTemplate property allows you to customize the appearance of the scroll-to-bottom button by specifying a DataTemplate. This is useful for displaying custom icons, text, or layouts that match the visual style of your application while preserving the button's built-in functionality.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowScrollToBottomButton="True"
+                                   CanAutoScrollToBottom="True">
+            <syncfusion:SfAIAssistView.ScrollToBottomButtonTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="4,0">
+                        <TextBlock Text="▼" FontSize="14" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DataTemplate>
+            </syncfusion:SfAIAssistView.ScrollToBottomButtonTemplate>
+        </syncfusion:SfAIAssistView>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+![Scroll-to-Bottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-scroll-to-bottom.png)
+
+## Disclaimer Text
+
+The disclaimer line sits below the input box. By using the `DisclaimerText` and `ShowDisclaimer` property, the SfAIAssistView displays a message below the composer area to provide additional information to users. This is useful for showing notices, guidance, or other contextual information while interacting with the AI AssistView.
+
+Use these properties to change the line:
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `ShowDisclaimer` | `bool` | `true` | Shows or hides the disclaimer line. |
+| `DisclaimerText` | `string` | `null` | Text of the disclaimer. When `null` or empty, the control shows the localized default. |
+
+The default text is "Assistant can make mistakes. Check important info." Set `DisclaimerText` to replace it with text that fits your product, such as a notice about data handling. Set `ShowDisclaimer` to `false` to hide the line.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowDisclaimer="True"
+                                   DisclaimerText="AI-generated content may be inaccurate. Please verify important information."/>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+![Disclaimer Text in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-disclaimer-text.png)
