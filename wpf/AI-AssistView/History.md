@@ -201,3 +201,79 @@ namespace AIAssistViewHistoryWPF
 {% endtabs %}
 
 ![Navigation header in WPF AI AssistView](aiassistview_images/wpf_aiassistview_navigation_header.png)
+
+## Conversation Branching
+
+Branching creates a new conversation from a response in the current conversation. Use it to explore another direction from a point in the chat without changing the original conversation.
+
+Open the message actions menu (three dots) on a response and choose **Branch in new chat**. The control creates a conversation with the messages up to and including that response, then opens it. The original conversation keeps all of its messages.
+
+The branch behaves as follows:
+
+* The branch copies the history up to the selected response. Messages after that response are not copied.
+* The branch title starts with the word "Branch", followed by a separator and the parent title. The parent title is the title of the conversation the branch came from.
+* The branch point shows a "Continued from {parent title}" divider under the response. Selecting the link opens the original conversation. The link is disabled when the original conversation no longer exists.
+
+Branching requires an active conversation, so it does nothing in a chat that has no conversation.
+
+### Handle the new conversation
+
+Branching raises `ConversationCreated` after the new conversation is added to `Conversations`. Use the event to save or log the branch.
+
+{% tabs %}
+{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+
+using System.Windows;
+using Syncfusion.UI.Xaml.Chat;
+
+namespace AIAssistViewHistoryWPF
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+            aiAssistView.ShowNavigationView = true;
+            aiAssistView.ConversationCreated += (s, e) =>
+            {
+                Debug.WriteLine($"Conversation created: {e.Conversation.Title} ({e.Cause})");
+            };
+        }
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+Branching does not add a public API member of its own. It uses the `Conversations` collection and the conversation events.
+
+![Conversation Branching in WPF AI AssistView](aiassistview_images/wpf-aiassistview-conversation-branching.png)
+
+## TemporaryChat
+
+The `AllowTemporaryChat` property in SfAIAssistView allows users to start a temporary conversation that is not saved to chat history. Users can begin a Temporary Chat by clicking the eye-slash icon displayed in the header. This is useful for one-time queries, quick experiments.
+
+When a Temporary Chat session is active, messages remain available only during the current session. Once the user leaves the chat or starts a different conversation, the temporary messages are discarded and are not added to the conversation history.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid x:Name="grid">
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   AllowTemporaryChat="True"/>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+![Temporary Chat in WPF AI AssistView](aiassistview_images/wpf-aiassistview-temporarychat.png)
