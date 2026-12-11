@@ -168,7 +168,7 @@ The host fills the `Models` collection with `ModelSelectorItem` objects. The sel
 
 | Event | Arguments | Description |
 |---|---|---|
-| `ModelChanging` | `OldModel`, `NewModel`, `Cancel` | Raised before the change. Cancellable. |
+| `ModelChanging` | `OldModel`, `NewModel`, `Cancel` | Raised before the change. Cancelable. |
 | `ModelChanged` | `OldModel`, `NewModel`, `Cause` | Raised after the change. `Cause` is `Selection`, `ConversationSwitch`, or `ModelListChanged`. |
 
 {% tabs %}

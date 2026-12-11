@@ -384,7 +384,7 @@ The ScrollToBottomButtonTemplate property allows you to customize the appearance
 {% endhighlight %}
 {% endtabs %}
 
-![Scroll-to-Bottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-scroll-to-bottom.png)
+![Scroll-to-Bottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-scroll-to-bottom.jpg)
 
 ## Disclaimer Text
 
