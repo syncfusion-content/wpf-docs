@@ -2668,7 +2668,7 @@ Syncfusion.Themes.MaterialDarkBlue.WPF
 </tr>
 </table>
 
-### Office2019Colorful	
+#### Office2019Colorful	
 
 <table>
 <tr>
