@@ -28,6 +28,6 @@ This section describes the system requirements to use Syncfusion<sup>&reg;</sup>
 
 ### Development Environment
 
-* Microsoft Visual Studio 2015/2017/2019/2022
+* Microsoft Visual Studio 2015/2017/2019/2022/2026
 * .NET Framework 4.6.2
-* .Net 8.0/.Net 9.0/.NET 10.0
+* .Net 8.0/.Net 9.0/.NET 10.0/.NET 11.0
