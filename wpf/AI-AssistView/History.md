@@ -202,6 +202,17 @@ namespace AIAssistViewHistoryWPF
 
 ![Navigation header in WPF AI AssistView](aiassistview_images/wpf_aiassistview_navigation_header.png)
 
+## Conversation Actions Menu
+
+Each conversation item shows a More option that opens a small menu with three actions:
+
+* **Pin**: Pins the selected conversation so it appears at the top of the conversation list.
+* **Rename**: Enables inline editing of the selected conversation title directly in the conversation list. The existing title is highlighted in an editable text box, allowing you to enter a new title and update the conversation name.
+* **Archive**: Archives the selected conversation, removing it from the active conversation history without deleting it. The conversation can be accessed later from the archived conversations list.
+* **Delete**: Removes the selected conversation from the conversation history and displays a notification popup at the bottom of the navigation panel with an Undo option to restore the deleted conversation.
+
+![Conversation Actions in WPF AI AssistView](aiassistview_images/wpf-aiassistview-conversation-actions.png)
+
 ## Conversation Branching
 
 Branching creates a new conversation from a response in the current conversation. Use it to explore another direction from a point in the chat without changing the original conversation.

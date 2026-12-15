@@ -127,7 +127,7 @@ When a user selects a chip, the control raises `PromptRequest` with the chip tex
 The sample below shows three starter prompts. The `PromptRequest` handler adds the user prompt and a scripted reply.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
+{% highlight xaml %}
 
 <Window
     x:Class="GettingStarted.MainWindow"
