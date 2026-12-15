@@ -120,11 +120,7 @@ By using the [Suggestions](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml
 
 The `PromptSuggestions` property shows prompt chips below the composer while the conversation is empty. Use these chips to give users starter questions. Selecting a chip sends its text as a prompt.
 
-Set `PromptSuggestions` to any `IEnumerable`. If the source implements `INotifyCollectionChanged`, the chips update when the collection changes. The chips disappear once the conversation has a message.
-
 When a user selects a chip, the control raises `PromptRequest` with the chip text as the prompt. The control does not add the prompt to `Messages`. Your handler adds the prompt and the response.
-
-The sample below shows three starter prompts. The `PromptRequest` handler adds the user prompt and a scripted reply.
 
 {% tabs %}
 {% highlight xaml %}
@@ -169,10 +165,8 @@ public partial class MainWindow : Window
     private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
     {
         e.Handled = true;
-
         var prompt = (ITextMessage)e.InputMessage;
         messages.Add(new TextMessage { Author = user, DateTime = DateTime.Now, Text = prompt.Text });
-
         await Task.Delay(400);
         messages.Add(new TextMessage
         {

@@ -320,13 +320,13 @@ When set, the placeholder text is displayed until the user enters content in the
 
 ![InputPlaceHolderText feature in WPF AI AssistView control](aiassistview_images/wpf_aiassistview_inputplaceholdertext.png)
 
-## ShowScrollToBottomButton and ScrollToBottomButtonTemplate
+## Scrolling 
 
 By using the ShowScrollToBottomButton, ScrollToBottomButtonTemplate, and CanAutoScrollToBottom properties, the SfAIAssistView provides an easy way for users to stay connected to the latest messages in a conversation. These properties help manage navigation within long chat threads by providing quick access to the newest message and controlling how the view responds when new messages arrive.
 
 The scroll-to-bottom button is automatically displayed when the conversation is scrollable and the user is viewing messages away from the bottom. Selecting the button scrolls the view to the latest message. The button's appearance can be customized using a template, while automatic scrolling behavior for newly added messages can be controlled through a separate property.
 
-### ShowScrollToBottomButton
+### Scroll-to-Bottom Button
 
 The ShowScrollToBottomButton property determines whether the scroll-to-bottom button is available in the SfAIAssistView. When enabled, the control automatically manages the visibility of the button based on the current scroll position and conversation state.
 
@@ -351,7 +351,7 @@ The ShowScrollToBottomButton property determines whether the scroll-to-bottom bu
 {% endhighlight %}
 {% endtabs %}
 
-### ScrollToBottomButtonTemplate
+### Scroll-to-Bottom Button Customization
 
 The ScrollToBottomButtonTemplate property allows you to customize the appearance of the scroll-to-bottom button by specifying a DataTemplate. This is useful for displaying custom icons, text, or layouts that match the visual style of your application while preserving the button's built-in functionality.
 
@@ -390,13 +390,6 @@ The ScrollToBottomButtonTemplate property allows you to customize the appearance
 
 The disclaimer line sits below the input box. By using the `DisclaimerText` and `ShowDisclaimer` property, the SfAIAssistView displays a message below the composer area to provide additional information to users. This is useful for showing notices, guidance, or other contextual information while interacting with the AI AssistView.
 
-Use these properties to change the line:
-
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `ShowDisclaimer` | `bool` | `true` | Shows or hides the disclaimer line. |
-| `DisclaimerText` | `string` | `null` | Text of the disclaimer. When `null` or empty, the control shows the localized default. |
-
 The default text is "Assistant can make mistakes. Check important info." Set `DisclaimerText` to replace it with text that fits your product, such as a notice about data handling. Set `ShowDisclaimer` to `false` to hide the line.
 
 {% tabs %}
@@ -422,7 +415,7 @@ The default text is "Assistant can make mistakes. Check important info." Set `Di
 
 ![Disclaimer Text in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-disclaimer-text.png)
 
-## IsComposerBottom 
+## ComposerBottom 
 
 The IsComposerBottom property of SfAIAssistView allows you to control the placement of the input composer. By default, the composer appears in the middle of the control when the conversation is empty. Setting this property to true keeps the composer at the bottom, regardless of whether messages are present.
 
@@ -453,19 +446,6 @@ The IsComposerBottom property of SfAIAssistView allows you to control the placem
 The attachment button sits at the leading edge of the composer. Set `ShowAttachmentButton` to `false` to hide it. The button is shown by default.
 
 When a user selects the button, the control raises `AttachmentButtonClicked`. If your handler does not set `Handled` to `true`, the control opens a multi-select file dialog. Set `Handled` to `true` when you want to show your own picker.
-
-When the user picks files, the control passes them to your code as a list of paths. Each file is wrapped in a `ChatAttachment`, which provides the name, size, and file type for display.
-
-| Type | Member | Description |
-|---|---|---|
-| `ChatAttachment` | `FilePath` | Full path of the file. |
-| `ChatAttachment` | `FileName` | File name shown in the composer. |
-| `ChatAttachment` | `Size` | File size in bytes. |
-| `ChatAttachment` | `DisplaySize` | File size as display text. |
-| `ChatAttachment` | `FileType` | File extension in capitals, for example `DOCX`. Empty when the file has no extension. |
-| `ChatAttachment` | `Description` | Text such as `DOCX · 18 KB`. |
-| `AttachmentButtonClickedEventArgs` | `Handled` | Set to `true` to stop the default file dialog. |
-| `FilesSelectedEventArgs` | `FilePaths` | Paths of the selected files. |
 
 {% tabs %}
 {% highlight xaml %}
@@ -510,21 +490,11 @@ The sample keeps the default dialog. Replace the comment with your own picker wh
 
 ![File Attachment in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-file-attachment.png)
 
-## Edit request
+## Edit Request
 
-A user can edit a prompt that they already sent. Double-click the prompt, or choose **Edit** under the prompt. Editing replaces the bubble with a text box and two buttons, **Cancel** and **Send**. Cancel keeps the original prompt. Send raises `PromptRequest` again for the same prompt, with the changed text.
+A user can edit a prompt that they already sent. Hover the prompt, and choose **Edit** under the prompt. Editing replaces the bubble with a text box and two buttons, **Cancel** and **Send**. Cancel keeps the original prompt. Send raises `PromptRequest` again for the same prompt, with the changed text.
 
-The control handles the edit in these steps when you send:
-
-1. It saves the text as a new version of the prompt. The first edit also keeps the original text.
-2. It moves the older response aside.
-3. It raises `PromptRequest` with the same prompt object.
-
-When a prompt has more than one version, the prompt shows a version selector with previous and next buttons. Selecting a version shows its text and its response.
-
-Editing applies only to the current user's prompts. Responses cannot be edited. The edit action appears only when `IsMessageEditable` is `true`, which is the default.
-
-Your `PromptRequest` handler decides what happens after an edit. Send a new request to your AI service with the changed text, then add the response to `Messages`. The control moves the response under the edited prompt.
+SfAIAssistView maintains their previous versions and responses. Users can switch between versions using navigation buttons. Editing is enabled by default, and the updated prompt triggers PromptRequest to generate a new response.
 
 {% tabs %}
 {% highlight xaml %}
@@ -556,10 +526,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-
         AiAssistView.CurrentUser = user;
         AiAssistView.Messages = messages;
-
         messages.Add(CreateMessage("What is WPF?", user));
         messages.Add(CreateMessage("WPF is a user interface layer that contains modern controls and styles for building Windows apps.", bot));
     }
@@ -567,17 +535,13 @@ public partial class MainWindow : Window
     private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
     {
         e.Handled = true;
-
         var message = e.InputMessage as ITextMessage;
         if (message == null || string.IsNullOrWhiteSpace(message.Text))
             return;
-
         messages.Add(CreateMessage(message.Text, user));
-
         AiAssistView.ShowTypingIndicator = true;
         await Task.Delay(400);
         AiAssistView.ShowTypingIndicator = false;
-
         messages.Add(CreateMessage("This sample uses scripted answers.", bot));
     }
 

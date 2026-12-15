@@ -81,42 +81,6 @@ The response shows a heading, a bulleted list with bold labels, and a link.
 
 ![MarkDown Response in WPF AI AssistView](aiassistview_images/wpf-aiassistview-markdown-response.png)
 
-### Code blocks
-
-Wrap code in a fenced block, and name the language after the opening fence. The viewer shows the code in a monospace block and keeps the line breaks.
-
-{% tabs %}
-{% highlight c# %}
-
-namespace WPF_AssistView
-{
-    public class ViewModel
-    {
-        private async void GenerateMessages()
-        {
-            this.Chats.Add( new TextMessage { Author = CurrentUser, Text = "ContextUsage" } );        
-            await Task.Delay(1000);
-            this.Chats.Add( new TextMessage { 
-                Author = new Author { Name = "Bot" }, 
-                Text = "Use `ContextUsage` to report token counts:\n\n" +
-                        "```csharp\n" +
-                        "aiAssistView.ContextUsage = new ContextUsage\n" +
-                        "{\n" +
-                        "    ContextWindowSize = 128000,\n" +
-                        "    InputTokens = 4900\n" +
-                        "};\n" +
-                        "```",
-                IsStreamingEnabled = true
-            });
-        }
-    }
-}
-
-{% endhighlight %}
-{% endtabs %}
-
-Use single backticks for inline code, such as `Messages`.
-
 ### Customize markdown rendering
 
 To render responses with your own layout, set [ViewTemplateSelector](https://help.syncfusion.com/wpf/ai-assistview/customization#viewtemplateselector). The template for response messages can host any control, including `SfMarkdownViewer`, with its own settings. The Customization page shows a complete example.

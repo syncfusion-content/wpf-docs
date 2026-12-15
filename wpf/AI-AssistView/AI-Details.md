@@ -13,32 +13,9 @@ The `SfAIAssistView` shows three AI-related controls in its composer and respons
 
 ## ContextUsageIndicator
 
-The context usage indicator sits beside the send button. It shows the number of tokens in the conversation compared with the size of the model's context window. Clicking it opens a popup with the input, cached input, and output token counts.
+The Context Usage Indicator appears beside the send button and displays the number of tokens used in the conversation relative to the model's context window size. Clicking the indicator opens a popup showing input, cached input, and output token counts.
 
-The host supplies the numbers through the `ContextUsage` property. The indicator appears only when all of the following are true:
-
-* `ShowContextWindowUsage` is `true`.
-* `ContextUsage` is not `null`.
-* `ContextWindowSize` is greater than zero.
-
-### Properties
-
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `ShowContextWindowUsage` | `bool` | `false` | Shows or hides the indicator. |
-| `ContextUsage` | `ContextUsage` | `null` | Token counts and context window size reported by the AI service. |
-| `ContextUsageWarningThreshold` | `double` | `80` | Fill percentage at which the indicator shows a warning. |
-| `ContextUsageCriticalThreshold` | `double` | `95` | Fill percentage at which the indicator shows a critical state. |
-
-### Fill levels
-
-The indicator has three levels. The level depends on the fill percentage, which is the tokens used divided by `ContextWindowSize`.
-
-| Level | Fill percentage | Appearance |
-|---|---|---|
-| `Normal` | Below the warning threshold | Accent colour. |
-| `Warning` | At or above the warning threshold | Warning colour and a status icon. |
-| `Critical` | At or above the critical threshold | Critical colour and a status icon. |
+The `ShowContextWindowUsage` property controls the visibility of the indicator. It appears only when ShowContextWindowUsage is true, ContextUsage is not null, and ContextWindowSize is greater than zero. The `ContextUsage` property provides the token usage details, while `ContextUsageWarningThreshold` and `ContextUsageCriticalThreshold` define the usage percentages at which warning and critical states are displayed.
 
 ### Report usage from the host
 
@@ -53,8 +30,6 @@ The `ContextUsage` class exposes these properties. Each property raises `Propert
 | `ModelName` | Name shown in the popup footer. |
 | `IsEstimated` | Adds an "Estimated" note when the counts are not exact. |
 
-Call `Reset()` to set the three token counts and `IsEstimated` to zero or false. `Reset()` keeps `ModelName` and `ContextWindowSize`.
-
 Each conversation keeps its own usage. Opening another conversation shows that conversation's usage. A new chat starts at zero.
 
 {% tabs %}
@@ -64,7 +39,7 @@ Each conversation keeps its own usage. Opening another conversation shows that c
     x:Class="GettingStarted.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="clr-namespace:WPF_AssistView"
+    xmlns:local="clr-namespace:GettingStarted"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
     mc:Ignorable="d">
@@ -80,54 +55,44 @@ Each conversation keeps its own usage. Opening another conversation shows that c
 {% endhighlight %}
 {% highlight C# %}
 
-using System.Windows;
-using Syncfusion.UI.Xaml.Chat;
-
-namespace WPF_AssistView
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    private readonly ObservableCollection<object> chats = new ObservableCollection<object>();
+
+    // The numbers that the context usage indicator shows.
+    private readonly ContextUsage contextUsage = new ContextUsage
     {
-        private readonly ObservableCollection<object> chats = new ObservableCollection<object>();
+        ModelName = "Balanced",
+        ContextWindowSize = 2000
+    };
 
-        // The numbers that the context usage indicator shows.
-        private readonly ContextUsage contextUsage = new ContextUsage
-        {
-            ModelName = "Balanced",
-            ContextWindowSize = 2000
-        };
+    public MainWindow()
+    {
+        this.InitializeComponent();
 
-        public MainWindow()
-        {
-            this.InitializeComponent();
+        chat.CurrentUser = new Author { Name = "John" };
+        chat.Messages = chats;
+        chat.ContextUsage = contextUsage;
+    }
 
-            chat.CurrentUser = new Author { Name = "John" };
-            chat.Messages = chats;
-            chat.ContextUsage = contextUsage;
-        }
-
-        private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
-        {
-            e.Handled = true;
-            var message = e.InputMessage as ITextMessage;
-            if (message == null || string.IsNullOrWhiteSpace(message.Text))
-                return;
-
-            chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
-
-            // Replace the next lines with a call to your AI service.
-            chat.ShowTypingIndicator = true;
-            await Task.Delay(1000);
-            chat.ShowTypingIndicator = false;
-
-            string reply = "The context window is the number of tokens that a model can read in one request. " +
-                           "It holds your prompt, the earlier messages and the answer.";
-            chats.Add(new TextMessage { Author = new Author { Name = "Bot" }, DateTime = DateTime.Now, Text = reply });
-
-            // Add the tokens that your service reports for this request. The indicator updates by itself.
-            contextUsage.InputTokens += 300;
-            contextUsage.CachedInputTokens += 90;
-            contextUsage.OutputTokens += 120;
-        }
+    private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+    {
+        e.Handled = true;
+        var message = e.InputMessage as ITextMessage;
+        if (message == null || string.IsNullOrWhiteSpace(message.Text))
+            return;
+        chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
+        // Replace the next lines with a call to your AI service.
+        chat.ShowTypingIndicator = true;
+        await Task.Delay(1000);
+        chat.ShowTypingIndicator = false;
+        string reply = "The context window is the number of tokens that a model can read in one request. " +
+                        "It holds your prompt, the earlier messages and the answer.";
+        chats.Add(new TextMessage { Author = new Author { Name = "Bot" }, DateTime = DateTime.Now, Text = reply });
+        // Add the tokens that your service reports for this request. The indicator updates by itself.
+        contextUsage.InputTokens += 300;
+        contextUsage.CachedInputTokens += 90;
+        contextUsage.OutputTokens += 120;
     }
 }
 
@@ -140,15 +105,15 @@ namespace WPF_AssistView
 
 The model selector sits in the composer footer. It shows the name of the selected model. Clicking it opens a list of models, and picking one sets the model for the next request.
 
-The host fills the `Models` collection with `ModelSelectorItem` objects. The selector appears only when `ShowModelSelector` is `true` and the collection has at least two models. The control does not include built-in models.
+The host fills the `Models` collection with `ModelSelectorItem` objects. The selector appears only when `ShowModelSelector` property is `true` and the collection has at least two models. The control does not include built-in models.
 
 ### Properties
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `Models` | `ObservableCollection<AssistModel>` | Empty collection | Models the user can choose from. Add, remove, and item changes update the list at once. |
-| `SelectedModel` | `AssistModel` | `null` | The model used for the next request. When models exist, the first available model is chosen. The selection applies to all conversations. |
-| `ShowModelSelector` | `bool` | `true` | Allows the selector to appear. |
+| Property | Description |
+|---|---|
+| `Models` | Models the user can choose from. Add, remove, and item changes update the list at once. |
+| `SelectedModel` | The model used for the next request. When models exist, the first available model is chosen. The selection applies to all conversations. |
+| `ShowModelSelector` | Allows the selector to appear. |
 
 ### ModelSelectorItem properties
 
@@ -162,15 +127,6 @@ The host fills the `Models` collection with `ModelSelectorItem` objects. The sel
 | `UnavailableReason` | Text shown for an unavailable model. |
 | `ContextWindowSize` | Context window size of the model. |
 
-### Events
-
-`ModelChanging` runs before the selection changes. Set `e.Cancel` to `true` to keep the current model. `ModelChanged` runs after the change and does not run when the change is cancelled.
-
-| Event | Arguments | Description |
-|---|---|---|
-| `ModelChanging` | `OldModel`, `NewModel`, `Cancel` | Raised before the change. Cancelable. |
-| `ModelChanged` | `OldModel`, `NewModel`, `Cause` | Raised after the change. `Cause` is `Selection`, `ConversationSwitch`, or `ModelListChanged`. |
-
 {% tabs %}
 {% highlight xaml %}
 
@@ -178,7 +134,7 @@ The host fills the `Models` collection with `ModelSelectorItem` objects. The sel
     x:Class="GettingStarted.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="clr-namespace:WPF_AssistView"
+    xmlns:local="clr-namespace:GettingStarted"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
     mc:Ignorable="d">
@@ -192,79 +148,67 @@ The host fills the `Models` collection with `ModelSelectorItem` objects. The sel
 {% endhighlight %}
 {% highlight c# %}
 
-using System.Collections.ObjectModel;
-using System.Windows;
-using Syncfusion.UI.Xaml.Chat;
-
-namespace WPF_AssistView
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    private readonly ObservableCollection<object> chats = new ObservableCollection<object>();
+
+    // The numbers that the context usage indicator shows.
+    private readonly ContextUsage contextUsage = new ContextUsage
     {
-        private readonly ObservableCollection<object> chats = new ObservableCollection<object>();
+        ContextWindowSize = 2000
+    };
 
-        // The numbers that the context usage indicator shows.
-        private readonly ContextUsage contextUsage = new ContextUsage
+    public MainWindow()
+    {
+        this.InitializeComponent();
+        var models = new ObservableCollection<ModelSelectorItem>
         {
-            ContextWindowSize = 2000
-        };
-
-        public MainWindow()
-        {
-            this.InitializeComponent();
-            var models = new ObservableCollection<ModelSelectorItem>
+            new ModelSelectorItem
             {
-                new ModelSelectorItem
-                {
-                    Id = "fast-mini",
-                    DisplayName = "Fast Mini",
-                    Description = "Quick answers, small context window.",
-                    ContextWindowSize = 32000
-                },
-                new ModelSelectorItem
-                {
-                    Id = "balanced",
-                    DisplayName = "Balanced",
-                    Description = "Good quality at moderate speed.",
-                    ContextWindowSize = 128000
-                },
-                new ModelSelectorItem
-                {
-                    Id = "deep-reasoning",
-                    DisplayName = "Deep Reasoning",
-                    Description = "Slower, thinks before answering.",
-                    ContextWindowSize = 200000,
-                    IsReasoningSupported = true
-                }
-            };
-            chat.CurrentUser = new Author { Name = "John" };
-            chat.Messages = chats;
-            chat.Models = models;
-            chat.SelectedModel = models[1];
-        }
+                Id = "fast-mini",
+                DisplayName = "Fast Mini",
+                Description = "Quick answers, small context window.",
+                ContextWindowSize = 32000
+            },
+            new ModelSelectorItem
+            {
+                Id = "balanced",
+                DisplayName = "Balanced",
+                Description = "Good quality at moderate speed.",
+                ContextWindowSize = 128000
+            },
+            new ModelSelectorItem
+            {
+                Id = "deep-reasoning",
+                DisplayName = "Deep Reasoning",
+                Description = "Slower, thinks before answering.",
+                ContextWindowSize = 200000,
+                IsReasoningSupported = true
+            }
+        };
+        chat.CurrentUser = new Author { Name = "John" };
+        chat.Messages = chats;
+        chat.Models = models;
+        chat.SelectedModel = models[1];
+    }
 
-        private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
-        {
-            e.Handled = true;
-            var message = e.InputMessage as ITextMessage;
-
-            if (message == null || string.IsNullOrWhiteSpace(message.Text))
-                return;
-
-            chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
-
-            // Replace the next lines with a call to your AI service.
-            chat.ShowTypingIndicator = true;
-            await Task.Delay(1000);
-            chat.ShowTypingIndicator = false;
-
-            string reply = "Hii! The responses in this sample are simulated. Connect an AI service to the PromptRequest event to generate actual AI responses.";
-            chats.Add(new TextMessage { Author = new Author { Name = "Bot" }, DateTime = DateTime.Now, Text = reply });
-
-            // Add the tokens that your service reports for this request. The indicator updates by itself.
-            contextUsage.InputTokens += 300;
-            contextUsage.CachedInputTokens += 90;
-            contextUsage.OutputTokens += 120;
-        }
+    private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+    {
+        e.Handled = true;
+        var message = e.InputMessage as ITextMessage;
+        if (message == null || string.IsNullOrWhiteSpace(message.Text))
+            return;
+        chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
+        // Replace the next lines with a call to your AI service.
+        chat.ShowTypingIndicator = true;
+        await Task.Delay(1000);
+        chat.ShowTypingIndicator = false;
+        string reply = "Hii! The responses in this sample are simulated. Connect an AI service to the PromptRequest event to generate actual AI responses.";
+        chats.Add(new TextMessage { Author = new Author { Name = "Bot" }, DateTime = DateTime.Now, Text = reply });
+        // Add the tokens that your service reports for this request. The indicator updates by itself.
+        contextUsage.InputTokens += 300;
+        contextUsage.CachedInputTokens += 90;
+        contextUsage.OutputTokens += 120;
     }
 }
 
@@ -275,49 +219,28 @@ namespace WPF_AssistView
 
 ## ResponseDetails
 
-The response details chip appears under a finished response. The chip shows the total response duration. Clicking it opens a popup with timing, token usage, the model, and the completion time.
+The Response Details feature displays a chip below a completed response, showing the total response duration. Clicking the chip opens a popup containing response timing, token usage, model information, and completion time.
 
-The chip appears only for responses that have a `ResponseMetrics` object in `TextMessage.Metrics`, and only when `Duration` is set. Responses without metrics never show the chip.
-
-### Properties
-
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `IsResponseDetailsEnabled` | `bool` | `true` | Allows the chip to appear on responses that have metrics. |
-| `ResponseDetailsSections` | `ResponseDetailsSections` | `All` | Groups shown in the popup. |
-
-`ResponseDetailsSections` is a flags enum. Combine its values to choose the groups to show.
-
-| Value | Number | Content |
-|---|---|---|
-| `None` | 0 | No groups. The popup shows only the chip. |
-| `Timing` | 1 | Duration, time to first token, and speed. |
-| `TokenUsage` | 2 | Input, cached input, output, and reasoning tokens. |
-| `Footer` | 4 | Model name and completion time. |
-| `All` | 7 | All groups. |
+The chip appears only when the response has a ResponseMetrics object assigned to TextMessage.Metrics with a valid Duration value. The `IsResponseDetailsEnabled` property controls the visibility of the chip and is enabled by default. The `ResponseDetailsSections` property allows users to customize the information displayed in the popup by selecting specific sections. By default, all sections are displayed.
 
 ### ResponseMetrics properties
 
 Set these values on each `TextMessage` before the response finishes.
 
-| Property | Type | Description |
-|---|---|---|
-| `Duration` | `TimeSpan?` | Total response time. Drives the chip text. |
-| `TimeToFirstToken` | `TimeSpan?` | Time until the first token arrived. |
-| `OutputTokensPerSecond` | `double?` | Output speed. When `null`, the control derives it from `OutputTokens` and the duration. |
-| `InputTokens` | `long?` | Input tokens. |
-| `CachedInputTokens` | `long?` | Cached input tokens. |
-| `OutputTokens` | `long?` | Output tokens. |
-| `ReasoningTokens` | `long?` | Reasoning tokens. Shown only when set. |
-| `IsUsageEstimated` | `bool` | Marks the token counts as estimates. |
-| `ModelId` | `string` | Model name shown in the popup footer. |
-| `CompletedAt` | `DateTimeOffset?` | Completion time shown in the popup footer. |
+| Property | Description |
+|---|---|
+| `Duration` | Total response time. Drives the chip text. |
+| `TimeToFirstToken` | Time until the first token arrived. |
+| `OutputTokensPerSecond` | Output speed. When `null`, the control derives it from `OutputTokens` and the duration. |
+| `InputTokens` | Input tokens. |
+| `CachedInputTokens` | Cached input tokens. |
+| `OutputTokens` | Output tokens. |
+| `ReasoningTokens` | Reasoning tokens. Shown only when set. |
+| `IsUsageEstimated` | Marks the token counts as estimates. |
+| `ModelId` | Model name shown in the popup footer. |
+| `CompletedAt` | Completion time shown in the popup footer. |
 
 A missing value shows as an em dash. A missing value does not show as zero.
-
-### Event
-
-`ResponseDetailsOpened` runs when the user opens the popup. Use it to log or refresh metrics. The event arguments include the `Metrics` object.
 
 {% tabs %}
 {% highlight xaml %}
@@ -326,7 +249,7 @@ A missing value shows as an em dash. A missing value does not show as zero.
     x:Class="GettingStarted.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="clr-namespace:WPF_AssistView"
+    xmlns:local="clr-namespace:GettingStarted"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
     mc:Ignorable="d">
@@ -334,7 +257,6 @@ A missing value shows as an em dash. A missing value does not show as zero.
         <syncfusion:SfAIAssistView x:Name="chat"
                                    IsResponseDetailsEnabled="True"
                                    ResponseDetailsSections="All"
-                                   ResponseDetailsOpened="Chat_ResponseDetailsOpened"
                                    PromptRequest="Chat_PromptRequest" />
     </Grid>
 </Window>
@@ -342,70 +264,52 @@ A missing value shows as an em dash. A missing value does not show as zero.
 {% endhighlight %}
 {% highlight c# %}
 
-using System.Collections.ObjectModel;
-using System.Windows;
-using Syncfusion.UI.Xaml.Chat;
-
-namespace WPF_AssistView
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    private readonly ObservableCollection<object> chats = new ObservableCollection<object>();
+
+    public MainWindow()
     {
-        private readonly ObservableCollection<object> chats = new ObservableCollection<object>();
+        this.InitializeComponent();
+        chat.CurrentUser = new Author { Name = "John" };
+        chat.Messages = chats;
+    }
 
-        public MainWindow()
+    private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+    {
+        e.Handled = true;
+        var message = e.InputMessage as ITextMessage;
+        if (message == null || string.IsNullOrWhiteSpace(message.Text))
+            return;
+        chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
+        chat.ShowTypingIndicator = true;
+        var clock = Stopwatch.StartNew();
+        // Replace the next line with a call to your AI service.
+        await Task.Delay(1800);
+        clock.Stop();
+        chat.ShowTypingIndicator = false;
+        // Fill ResponseMetrics with the values that your service reports.
+        // A value that you leave null is shown as a dash in the popup.
+        var metrics = new ResponseMetrics
         {
-            this.InitializeComponent();
-            chat.CurrentUser = new Author { Name = "John" };
-            chat.Messages = chats;
-        }
-
-        private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+            Duration = clock.Elapsed,
+            TimeToFirstToken = TimeSpan.FromMilliseconds(540),
+            InputTokens = 320,
+            CachedInputTokens = 96,
+            OutputTokens = 112,
+            ReasoningTokens = 56,
+            ModelId = "Balanced",
+            CompletedAt = DateTimeOffset.Now
+        };
+        // The details chip appears on a response that has Metrics with a Duration.
+        chats.Add(new TextMessage
         {
-            e.Handled = true;
-            var message = e.InputMessage as ITextMessage;
-
-            if (message == null || string.IsNullOrWhiteSpace(message.Text))
-                return;
-
-            chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
-
-            chat.ShowTypingIndicator = true;
-            var clock = Stopwatch.StartNew();
-
-            // Replace the next line with a call to your AI service.
-            await Task.Delay(1800);
-            clock.Stop();
-            chat.ShowTypingIndicator = false;
-
-            // Fill ResponseMetrics with the values that your service reports.
-            // A value that you leave null is shown as a dash in the popup.
-            var metrics = new ResponseMetrics
-            {
-                Duration = clock.Elapsed,
-                TimeToFirstToken = TimeSpan.FromMilliseconds(540),
-                InputTokens = 320,
-                CachedInputTokens = 96,
-                OutputTokens = 112,
-                ReasoningTokens = 56,
-                ModelId = "Balanced",
-                CompletedAt = DateTimeOffset.Now
-            };
-
-            // The details chip appears on a response that has Metrics with a Duration.
-            chats.Add(new TextMessage
-            {
-                Author = new Author { Name = "Bot" },
-                DateTime = DateTime.Now,
-                Text = "Select the details chip under this response to see its timing and token use.",
-                ModelId = "balanced",
-                Metrics = metrics
-            });
-        }
-
-        private void Chat_ResponseDetailsOpened(object sender, ResponseDetailsOpenedEventArgs e)
-        {
-            Debug.WriteLine($"Details opened. Output tokens: {e.Metrics.OutputTokens}");
-        }
+            Author = new Author { Name = "Bot" },
+            DateTime = DateTime.Now,
+            Text = "Select the details chip under this response to see its timing and token use.",
+            ModelId = "balanced",
+            Metrics = metrics
+        });
     }
 }
 

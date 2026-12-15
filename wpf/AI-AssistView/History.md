@@ -215,48 +215,14 @@ Each conversation item shows a More option that opens a small menu with three ac
 
 ## Conversation Branching
 
-Branching creates a new conversation from a response in the current conversation. Use it to explore another direction from a point in the chat without changing the original conversation.
+Branching creates a new conversation from a selected assistant response without changing the original conversation. It allows users to explore different follow-up questions independently.
 
-Open the message actions menu (three dots) on a response and choose **Branch in new chat**. The control creates a conversation with the messages up to and including that response, then opens it. The original conversation keeps all of its messages.
+The user opens the Message actions menu (three dots) on an assistant response and selects Branch in new chat. The control then:
 
-The branch behaves as follows:
-
-* The branch copies the history up to the selected response. Messages after that response are not copied.
-* The branch title starts with the word "Branch", followed by a separator and the parent title. The parent title is the title of the conversation the branch came from.
-* The branch point shows a "Continued from {parent title}" divider under the response. Selecting the link opens the original conversation. The link is disabled when the original conversation no longer exists.
-
-Branching requires an active conversation, so it does nothing in a chat that has no conversation.
-
-### Handle the new conversation
-
-Branching raises `ConversationCreated` after the new conversation is added to `Conversations`. Use the event to save or log the branch.
-
-{% tabs %}
-{% highlight c# tabtitle="MainWindow.xaml.cs" %}
-
-using System.Windows;
-using Syncfusion.UI.Xaml.Chat;
-
-namespace AIAssistViewHistoryWPF
-{
-    public partial class MainWindow : Window
-    {
-        public MainWindow()
-        {
-            InitializeComponent();
-            aiAssistView.ShowNavigationView = true;
-            aiAssistView.ConversationCreated += (s, e) =>
-            {
-                Debug.WriteLine($"Conversation created: {e.Conversation.Title} ({e.Cause})");
-            };
-        }
-    }
-}
-
-{% endhighlight %}
-{% endtabs %}
-
-Branching does not add a public API member of its own. It uses the `Conversations` collection and the conversation events.
+* Creates a new conversation containing all messages up to and including the selected response.
+* Adds the new conversation to the conversation history with a title starting with Branch.
+* Displays a Continued from {name} link to navigate back to the original conversation.
+The original conversation remains unchanged.
 
 ![Conversation Branching in WPF AI AssistView](aiassistview_images/wpf-aiassistview-conversation-branching.png)
 
