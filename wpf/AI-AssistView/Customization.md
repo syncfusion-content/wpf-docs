@@ -448,18 +448,27 @@ The IsComposerBottom property of SfAIAssistView allows you to control the placem
 
 ![ComposerBottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-composer-bottom.png)
 
-## PromptSuggestions in WPF AI AssistView
+## File attachments
 
-The `PromptSuggestions` property shows prompt chips below the composer while the conversation is empty. Use these chips to give users starter questions. Selecting a chip sends its text as a prompt.
+The attachment button sits at the leading edge of the composer. Set `ShowAttachmentButton` to `false` to hide it. The button is shown by default.
 
-Set `PromptSuggestions` to any `IEnumerable`. If the source implements `INotifyCollectionChanged`, the chips update when the collection changes. The chips disappear once the conversation has a message.
+When a user selects the button, the control raises `AttachmentButtonClicked`. If your handler does not set `Handled` to `true`, the control opens a multi-select file dialog. Set `Handled` to `true` when you want to show your own picker.
 
-When a user selects a chip, the control raises `PromptRequest` with the chip text as the prompt. The control does not add the prompt to `Messages`. Your handler adds the prompt and the response.
+When the user picks files, the control passes them to your code as a list of paths. Each file is wrapped in a `ChatAttachment`, which provides the name, size, and file type for display.
 
-The sample below shows three starter prompts. The `PromptRequest` handler adds the user prompt and a scripted reply.
+| Type | Member | Description |
+|---|---|---|
+| `ChatAttachment` | `FilePath` | Full path of the file. |
+| `ChatAttachment` | `FileName` | File name shown in the composer. |
+| `ChatAttachment` | `Size` | File size in bytes. |
+| `ChatAttachment` | `DisplaySize` | File size as display text. |
+| `ChatAttachment` | `FileType` | File extension in capitals, for example `DOCX`. Empty when the file has no extension. |
+| `ChatAttachment` | `Description` | Text such as `DOCX · 18 KB`. |
+| `AttachmentButtonClickedEventArgs` | `Handled` | Set to `true` to stop the default file dialog. |
+| `FilesSelectedEventArgs` | `FilePaths` | Paths of the selected files. |
 
 {% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
+{% highlight xaml %}
 
 <Window
     x:Class="GettingStarted.MainWindow"
@@ -471,6 +480,66 @@ The sample below shows three starter prompts. The `PromptRequest` handler adds t
     mc:Ignorable="d">
     <Grid>
         <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowAttachmentButton="True"
+                                   AttachmentButtonClicked="Chat_AttachmentButtonClicked" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% highlight c# %}
+
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void Chat_AttachmentButtonClicked(object sender, AttachmentButtonClickedEventArgs e)
+    {
+        // Keep the default file dialog: do nothing here.
+        // To use your own picker, set e.Handled = true and call the
+        // host's FilesSelected logic with the chosen paths.
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+The sample keeps the default dialog. Replace the comment with your own picker when you need a custom file selection.
+
+![File Attachment in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-file-attachment.png)
+
+## Edit request
+
+A user can edit a prompt that they already sent. Double-click the prompt, or choose **Edit** under the prompt. Editing replaces the bubble with a text box and two buttons, **Cancel** and **Send**. Cancel keeps the original prompt. Send raises `PromptRequest` again for the same prompt, with the changed text.
+
+The control handles the edit in these steps when you send:
+
+1. It saves the text as a new version of the prompt. The first edit also keeps the original text.
+2. It moves the older response aside.
+3. It raises `PromptRequest` with the same prompt object.
+
+When a prompt has more than one version, the prompt shows a version selector with previous and next buttons. Selecting a version shows its text and its response.
+
+Editing applies only to the current user's prompts. Responses cannot be edited. The edit action appears only when `IsMessageEditable` is `true`, which is the default.
+
+Your `PromptRequest` handler decides what happens after an edit. Send a new request to your AI service with the changed text, then add the response to `Messages`. The control moves the response under the edited prompt.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   IsMessageEditable="True"
                                    PromptRequest="Chat_PromptRequest" />
     </Grid>
 </Window>
@@ -481,46 +550,49 @@ The sample below shows three starter prompts. The `PromptRequest` handler adds t
 public partial class MainWindow : Window
 {
     private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
-    private readonly Author user = new Author { Name = "You" };
-    private readonly Author bot = new Author { Name = "Assistant" };
+    private readonly Author user = new Author { Name = "John" };
+    private readonly Author bot = new Author { Name = "Bot" };
 
     public MainWindow()
     {
         InitializeComponent();
 
-        chat.CurrentUser = user;
-        chat.Messages = messages;
-        chat.PromptSuggestions = new ObservableCollection<string>
-        {
-            "What is a context window?",
-            "Summarize the WPF chat control.",
-            "Give me three tips for writing clear prompts."
-        };
+        AiAssistView.CurrentUser = user;
+        AiAssistView.Messages = messages;
+
+        messages.Add(CreateMessage("What is WPF?", user));
+        messages.Add(CreateMessage("WPF is a user interface layer that contains modern controls and styles for building Windows apps.", bot));
     }
 
     private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
     {
         e.Handled = true;
 
-        var prompt = (ITextMessage)e.InputMessage;
-        messages.Add(new TextMessage { Author = user, DateTime = DateTime.Now, Text = prompt.Text });
+        var message = e.InputMessage as ITextMessage;
+        if (message == null || string.IsNullOrWhiteSpace(message.Text))
+            return;
 
+        messages.Add(CreateMessage(message.Text, user));
+
+        AiAssistView.ShowTypingIndicator = true;
         await Task.Delay(400);
-        messages.Add(new TextMessage
+        AiAssistView.ShowTypingIndicator = false;
+
+        messages.Add(CreateMessage("This sample uses scripted answers.", bot));
+    }
+
+    private TextMessage CreateMessage(string text, Author author)
+    {
+        return new TextMessage
         {
-            Author = bot,
+            Author = author,
             DateTime = DateTime.Now,
-            Text = "This sample uses scripted answers. Connect your AI service in the PromptRequest event."
-        });
+            Text = text
+        };
     }
 }
 
 {% endhighlight %}
 {% endtabs %}
 
-![PromptSuggestions in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-promptsuggestion.png)
-
-### Notes
-
-* `PromptSuggestions` and `Suggestions` are separate. `Suggestions` shows chips above the composer. `PromptSuggestions` shows chips only while the conversation is empty.
-* Set `e.Handled` to `true` to stop the control from using its default handling. The control does not add the prompt to `Messages` either way, so your handler must add it.
+![Edit request in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-editrequest.png)
