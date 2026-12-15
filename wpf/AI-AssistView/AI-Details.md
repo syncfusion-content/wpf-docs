@@ -69,7 +69,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         this.InitializeComponent();
-
         chat.CurrentUser = new Author { Name = "John" };
         chat.Messages = chats;
         chat.ContextUsage = contextUsage;
@@ -103,17 +102,9 @@ public partial class MainWindow : Window
 
 ## ModelSelector
 
-The model selector sits in the composer footer. It shows the name of the selected model. Clicking it opens a list of models, and picking one sets the model for the next request.
+The Model Selector feature appears in the composer footer and displays the currently selected model. Clicking the selector opens a list of available models, allowing users to choose a model for the next request.
 
-The host fills the `Models` collection with `ModelSelectorItem` objects. The selector appears only when `ShowModelSelector` property is `true` and the collection has at least two models. The control does not include built-in models.
-
-### Properties
-
-| Property | Description |
-|---|---|
-| `Models` | Models the user can choose from. Add, remove, and item changes update the list at once. |
-| `SelectedModel` | The model used for the next request. When models exist, the first available model is chosen. The selection applies to all conversations. |
-| `ShowModelSelector` | Allows the selector to appear. |
+The `Models` property allows users to add, remove, or update available models using `ModelSelectorItem` objects. The `SelectedModel` property determines the currently selected model and applies across all conversations. By default, the first available model is selected. The `ShowModelSelector` property controls the visibility of the selector, which appears only when enabled and at least two models are available. The control does not provide built-in models.
 
 ### ModelSelectorItem properties
 
