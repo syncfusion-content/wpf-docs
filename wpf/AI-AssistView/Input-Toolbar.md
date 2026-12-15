@@ -172,28 +172,3 @@ This feature allows users to customize the header section of the input area usin
 {% endtabs %}
 
 ![Input toolbar header template in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-input-header-template.webp)
-
-## Footer toolbar position
-
-The **FooterToolbarPosition** property sets where the footer toolbar sits relative to the input text. The footer toolbar holds the attach button, the input toolbar items, and the send button. It takes a `FooterToolbarPosition` value, either `Bottom` or `Inline`. The default is `Bottom`.
-
-| Value | Placement |
-|---|---|
-| `Bottom` | The footer toolbar sits below the input text. |
-| `Inline` | The footer toolbar sits on the same line as the input text. |
-
-{% tabs %}
-{% highlight xaml %}
-
-<syncfusion:SfAIAssistView x:Name="aiAssistView"
-                           FooterToolbarPosition="Inline" />
-
-{% endhighlight %}
-{% highlight C# %}
-
-aiAssistView.FooterToolbarPosition = FooterToolbarPosition.Inline;
-
-{% endhighlight %}
-{% endtabs %}
-
-![FooterToolbarPosition in WPF AI AssistView](aiassistview_images/wpf-aiassistview-footertoolbarposition.png)
