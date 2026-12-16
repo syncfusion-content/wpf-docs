@@ -201,3 +201,56 @@ namespace AIAssistViewHistoryWPF
 {% endtabs %}
 
 ![Navigation header in WPF AI AssistView](aiassistview_images/wpf_aiassistview_navigation_header.png)
+
+## Conversation Actions Menu
+
+Each conversation item shows a More option that opens a small menu with three actions:
+
+* **Pin**: Pins the selected conversation so it appears at the top of the conversation list.
+* **Rename**: Enables inline editing of the selected conversation title directly in the conversation list. The existing title is highlighted in an editable text box, allowing you to enter a new title and update the conversation name.
+* **Archive**: Archives the selected conversation, removing it from the active conversation history without deleting it. The conversation can be accessed later from the archived conversations list.
+* **Delete**: Removes the selected conversation from the conversation history and displays a notification popup at the bottom of the navigation panel with an Undo option to restore the deleted conversation.
+
+![Conversation Actions in WPF AI AssistView](aiassistview_images/wpf-aiassistview-conversation-actions.png)
+
+## Conversation Branching
+
+Branching creates a new conversation from a selected assistant response without changing the original conversation. It allows users to explore different follow-up questions independently.
+
+The user opens the Message actions menu (three dots) on an assistant response and selects Branch in new chat. The control then:
+
+* Creates a new conversation containing all messages up to and including the selected response.
+* Adds the new conversation to the conversation history with a title starting with Branch.
+* Displays a Continued from {name} link to navigate back to the original conversation.
+The original conversation remains unchanged.
+
+![Conversation Branching in WPF AI AssistView](aiassistview_images/wpf-aiassistview-conversation-branching.png)
+
+## TemporaryChat
+
+The `AllowTemporaryChat` property in SfAIAssistView allows users to start a temporary conversation that is not saved to chat history. Users can begin a Temporary Chat by clicking the eye-slash icon displayed in the header. This is useful for one-time queries, quick experiments.
+
+When a Temporary Chat session is active, messages remain available only during the current session. Once the user leaves the chat or starts a different conversation, the temporary messages are discarded and are not added to the conversation history.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid x:Name="grid">
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   AllowTemporaryChat="True"/>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+![Temporary Chat in WPF AI AssistView](aiassistview_images/wpf-aiassistview-temporarychat.png)
