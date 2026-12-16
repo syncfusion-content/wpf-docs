@@ -144,4 +144,5 @@ No. Setup writes the client configuration and installs the required tool, but do
 ## See also
 
 * [AI skills installation](/wpf/dotnet-cli/install-skills)
+* [License activation](/wpf/dotnet-cli/licensing)
 * [Syncfusion WPF controls](https://www.syncfusion.com/wpf-ui-controls)
