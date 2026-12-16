@@ -115,3 +115,74 @@ By using the [Suggestions](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml
 
 {% endhighlight %}
 {% endtabs %}
+
+## PromptSuggestions in WPF AI AssistView
+
+The `PromptSuggestions` property shows prompt chips below the composer while the conversation is empty. Use these chips to give users starter questions. Selecting a chip sends its text as a prompt.
+
+When a user selects a chip, the control raises `PromptRequest` with the chip text as the prompt. The control does not add the prompt to `Messages`. Your handler adds the prompt and the response.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   PromptRequest="Chat_PromptRequest" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% highlight c# %}
+
+public partial class MainWindow : Window
+{
+    private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
+    private readonly Author user = new Author { Name = "You" };
+    private readonly Author bot = new Author { Name = "Assistant" };
+
+    public MainWindow()
+    {
+        InitializeComponent();
+
+        chat.CurrentUser = user;
+        chat.Messages = messages;
+        chat.PromptSuggestions = new ObservableCollection<string>
+        {
+            "What is a context window?",
+            "Summarize the WPF chat control.",
+            "Give me three tips for writing clear prompts."
+        };
+    }
+
+    private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+    {
+        e.Handled = true;
+        var prompt = (ITextMessage)e.InputMessage;
+        messages.Add(new TextMessage { Author = user, DateTime = DateTime.Now, Text = prompt.Text });
+        await Task.Delay(400);
+        messages.Add(new TextMessage
+        {
+            Author = bot,
+            DateTime = DateTime.Now,
+            Text = "This sample uses scripted answers. Connect your AI service in the PromptRequest event."
+        });
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+![PromptSuggestions in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-promptsuggestion.png)
+
+### Notes
+
+* `PromptSuggestions` and `Suggestions` are separate. `Suggestions` shows chips above the composer. `PromptSuggestions` shows chips only while the conversation is empty.
+* Set `e.Handled` to `true` to stop the control from using its default handling. The control does not add the prompt to `Messages` either way, so your handler must add it.
