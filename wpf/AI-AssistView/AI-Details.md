@@ -131,8 +131,7 @@ The `Models` property allows users to add, remove, or update available models us
     mc:Ignorable="d">
     <Grid>
         <syncfusion:SfAIAssistView x:Name="chat"
-                                   ShowModelSelector="True"
-                                   PromptRequest="Chat_PromptRequest" />
+                                   ShowModelSelector="True"/>
     </Grid>
 </Window>
 
@@ -181,25 +180,6 @@ public partial class MainWindow : Window
         chat.Messages = chats;
         chat.Models = models;
         chat.SelectedModel = models[1];
-    }
-
-    private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
-    {
-        e.Handled = true;
-        var message = e.InputMessage as ITextMessage;
-        if (message == null || string.IsNullOrWhiteSpace(message.Text))
-            return;
-        chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
-        // Replace the next lines with a call to your AI service.
-        chat.ShowTypingIndicator = true;
-        await Task.Delay(1000);
-        chat.ShowTypingIndicator = false;
-        string reply = "Hii! The responses in this sample are simulated. Connect an AI service to the PromptRequest event to generate actual AI responses.";
-        chats.Add(new TextMessage { Author = new Author { Name = "Bot" }, DateTime = DateTime.Now, Text = reply });
-        // Add the tokens that your service reports for this request. The indicator updates by itself.
-        contextUsage.InputTokens += 300;
-        contextUsage.CachedInputTokens += 90;
-        contextUsage.OutputTokens += 120;
     }
 }
 

@@ -322,13 +322,17 @@ When set, the placeholder text is displayed until the user enters content in the
 
 ## Scrolling 
 
-By using the ShowScrollToBottomButton, ScrollToBottomButtonTemplate, and CanAutoScrollToBottom properties, the SfAIAssistView provides an easy way for users to stay connected to the latest messages in a conversation. These properties help manage navigation within long chat threads by providing quick access to the newest message and controlling how the view responds when new messages arrive.
+By using the `ShowScrollToBottomButton`, `ScrollToBottomButtonTemplate`, and `CanAutoScrollToBottom` properties, the SfAIAssistView provides an easy way for users to stay connected to the latest messages in a conversation. These properties help manage navigation within long chat threads by providing quick access to the newest message and controlling how the view responds when new messages arrive.
 
-The scroll-to-bottom button is automatically displayed when the conversation is scrollable and the user is viewing messages away from the bottom. Selecting the button scrolls the view to the latest message. The button's appearance can be customized using a template, while automatic scrolling behavior for newly added messages can be controlled through a separate property.
+The scroll-to-bottom button is automatically displayed when the conversation is scrollable and the user is viewing messages away from the bottom. Selecting the button scrolls the view to the latest message. The button's appearance can be customized using a template, while automatic scrolling behavior for newly added messages can be controlled through a CanAutoScrollToBottom property.
 
 ### Scroll-to-Bottom Button
 
-The ShowScrollToBottomButton property determines whether the scroll-to-bottom button is available in the SfAIAssistView. When enabled, the control automatically manages the visibility of the button based on the current scroll position and conversation state.
+The `ShowScrollToBottomButton` property determines whether the scroll-to-bottom button is available in the SfAIAssistView. When enabled, the control automatically manages the visibility of the button based on the current scroll position and conversation state.
+
+### CanAutoScrollToBottom
+
+The `CanAutoScrollBottom` property controls the automatic scrolling behavior in the SfAIAssistView. When enabled, the control automatically moves to the bottom of the conversation as new messages or responses appear. When disabled, the control does not automatically adjust the scroll position, allowing users to navigate the conversation manually.
 
 {% tabs %}
 {% highlight xaml %}
@@ -353,7 +357,7 @@ The ShowScrollToBottomButton property determines whether the scroll-to-bottom bu
 
 ### Scroll-to-Bottom Button Customization
 
-The ScrollToBottomButtonTemplate property allows you to customize the appearance of the scroll-to-bottom button by specifying a DataTemplate. This is useful for displaying custom icons, text, or layouts that match the visual style of your application while preserving the button's built-in functionality.
+The `ScrollToBottomButtonTemplate` property allows you to customize the appearance of the scroll-to-bottom button by specifying a DataTemplate. This is useful for displaying custom icons, text, or layouts that match the visual style of your application while preserving the button's built-in functionality.
 
 {% tabs %}
 {% highlight xaml %}
@@ -372,8 +376,8 @@ The ScrollToBottomButtonTemplate property allows you to customize the appearance
                                    CanAutoScrollToBottom="True">
             <syncfusion:SfAIAssistView.ScrollToBottomButtonTemplate>
                 <DataTemplate>
-                    <StackPanel Orientation="Horizontal" Margin="4,0">
-                        <TextBlock Text="▼" FontSize="14" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" Width="Auto">
+                        <TextBlock Text="⇊" FontSize="18" VerticalAlignment="Center" FontWeight="Bold" Foreground="DarkRed"/>
                     </StackPanel>
                 </DataTemplate>
             </syncfusion:SfAIAssistView.ScrollToBottomButtonTemplate>
@@ -384,7 +388,7 @@ The ScrollToBottomButtonTemplate property allows you to customize the appearance
 {% endhighlight %}
 {% endtabs %}
 
-![Scroll-to-Bottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-scroll-to-bottom.jpg)
+![Scroll-to-Bottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-scroll-to-bottom.png)
 
 ## Disclaimer Text
 
