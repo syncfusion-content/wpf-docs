@@ -319,3 +319,248 @@ When set, the placeholder text is displayed until the user enters content in the
 {% endtabs %}
 
 ![InputPlaceHolderText feature in WPF AI AssistView control](aiassistview_images/wpf_aiassistview_inputplaceholdertext.png)
+
+## Scrolling 
+
+By using the `ShowScrollToBottomButton`, `ScrollToBottomButtonTemplate`, and `CanAutoScrollToBottom` properties, the SfAIAssistView provides an easy way for users to stay connected to the latest messages in a conversation. These properties help manage navigation within long chat threads by providing quick access to the newest message and controlling how the view responds when new messages arrive.
+
+The scroll-to-bottom button is automatically displayed when the conversation is scrollable and the user is viewing messages away from the bottom. Selecting the button scrolls the view to the latest message. The button's appearance can be customized using a template, while automatic scrolling behavior for newly added messages can be controlled through a CanAutoScrollToBottom property.
+
+### Scroll-to-Bottom Button
+
+The `ShowScrollToBottomButton` property determines whether the scroll-to-bottom button is available in the SfAIAssistView. When enabled, the control automatically manages the visibility of the button based on the current scroll position and conversation state.
+
+### CanAutoScrollToBottom
+
+The `CanAutoScrollBottom` property controls the automatic scrolling behavior in the SfAIAssistView. When enabled, the control automatically moves to the bottom of the conversation as new messages or responses appear. When disabled, the control does not automatically adjust the scroll position, allowing users to navigate the conversation manually.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowScrollToBottomButton="True"
+                                   CanAutoScrollToBottom="True"/>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+### Scroll-to-Bottom Button Customization
+
+The `ScrollToBottomButtonTemplate` property allows you to customize the appearance of the scroll-to-bottom button by specifying a DataTemplate. This is useful for displaying custom icons, text, or layouts that match the visual style of your application while preserving the button's built-in functionality.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowScrollToBottomButton="True"
+                                   CanAutoScrollToBottom="True">
+            <syncfusion:SfAIAssistView.ScrollToBottomButtonTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Width="Auto">
+                        <TextBlock Text="⇊" FontSize="18" VerticalAlignment="Center" FontWeight="Bold" Foreground="DarkRed"/>
+                    </StackPanel>
+                </DataTemplate>
+            </syncfusion:SfAIAssistView.ScrollToBottomButtonTemplate>
+        </syncfusion:SfAIAssistView>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+![Scroll-to-Bottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-scroll-to-bottom.png)
+
+## Disclaimer Text
+
+The disclaimer line sits below the input box. By using the `DisclaimerText` and `ShowDisclaimer` property, the SfAIAssistView displays a message below the composer area to provide additional information to users. This is useful for showing notices, guidance, or other contextual information while interacting with the AI AssistView.
+
+The default text is "Assistant can make mistakes. Check important info." Set `DisclaimerText` to replace it with text that fits your product, such as a notice about data handling. Set `ShowDisclaimer` to `false` to hide the line.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowDisclaimer="True"
+                                   DisclaimerText="AI-generated content may be inaccurate. Please verify important information."/>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+![Disclaimer Text in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-disclaimer-text.png)
+
+## ComposerBottom 
+
+The IsComposerBottom property of SfAIAssistView allows you to control the placement of the input composer. By default, the composer appears in the middle of the control when the conversation is empty. Setting this property to true keeps the composer at the bottom, regardless of whether messages are present.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   IsComposerBottom="True"/>
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% endtabs %}
+
+![ComposerBottom in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-composer-bottom.png)
+
+## File attachments
+
+The attachment button sits at the leading edge of the composer. Set `ShowAttachmentButton` to `false` to hide it. The button is shown by default.
+
+When a user selects the button, the control raises `AttachmentButtonClicked`. If your handler does not set `Handled` to `true`, the control opens a multi-select file dialog. Set `Handled` to `true` when you want to show your own picker.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   ShowAttachmentButton="True"
+                                   AttachmentButtonClicked="Chat_AttachmentButtonClicked" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% highlight c# %}
+
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void Chat_AttachmentButtonClicked(object sender, AttachmentButtonClickedEventArgs e)
+    {
+        // Keep the default file dialog: do nothing here.
+        // To use your own picker, set e.Handled = true and call the
+        // host's FilesSelected logic with the chosen paths.
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+The sample keeps the default dialog. Replace the comment with your own picker when you need a custom file selection.
+
+![File Attachment in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-file-attachment.png)
+
+## Edit Request
+
+A user can edit a prompt that they already sent. Hover the prompt, and choose **Edit** under the prompt. Editing replaces the bubble with a text box and two buttons, **Cancel** and **Send**. Cancel keeps the original prompt. Send raises `PromptRequest` again for the same prompt, with the changed text.
+
+SfAIAssistView maintains their previous versions and responses. Users can switch between versions using navigation buttons. Editing is enabled by default, and the updated prompt triggers PromptRequest to generate a new response.
+
+{% tabs %}
+{% highlight xaml %}
+
+<Window
+    x:Class="GettingStarted.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:GettingStarted"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="clr-namespace:Syncfusion.UI.Xaml.Chat;assembly=Syncfusion.SfChat.Wpf"
+    mc:Ignorable="d">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="AiAssistView"
+                                   IsMessageEditable="True"
+                                   PromptRequest="Chat_PromptRequest" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+{% highlight c# %}
+
+public partial class MainWindow : Window
+{
+    private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
+    private readonly Author user = new Author { Name = "John" };
+    private readonly Author bot = new Author { Name = "Bot" };
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        AiAssistView.CurrentUser = user;
+        AiAssistView.Messages = messages;
+        messages.Add(CreateMessage("What is WPF?", user));
+        messages.Add(CreateMessage("WPF is a user interface layer that contains modern controls and styles for building Windows apps.", bot));
+    }
+
+    private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+    {
+        e.Handled = true;
+        var message = e.InputMessage as ITextMessage;
+        if (message == null || string.IsNullOrWhiteSpace(message.Text))
+            return;
+        messages.Add(CreateMessage(message.Text, user));
+        AiAssistView.ShowTypingIndicator = true;
+        await Task.Delay(400);
+        AiAssistView.ShowTypingIndicator = false;
+        messages.Add(CreateMessage("This sample uses scripted answers.", bot));
+    }
+
+    private TextMessage CreateMessage(string text, Author author)
+    {
+        return new TextMessage
+        {
+            Author = author,
+            DateTime = DateTime.Now,
+            Text = text
+        };
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+![Edit request in WPF AI AssistView control](aiassistview_images/wpf-aiassistview-editrequest.png)

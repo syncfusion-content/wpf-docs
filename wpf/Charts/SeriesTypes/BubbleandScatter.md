@@ -110,7 +110,7 @@ series.ShowZeroBubbles = false;
     Interior="#4A4A4A" 
     ScatterHeight="4" 
     ScatterWidth="4" 
-    ItemsSource="{Binding data points}" 
+    ItemsSource="{Binding Data}" 
     XBindingPath="Eruptions"
     YBindingPath="WaitingTime">
 </chart:ScatterSeries>
@@ -121,7 +121,7 @@ series.ShowZeroBubbles = false;
 
 ScatterSeries series = new ScatterSeries()
 {
-    ItemsSource = new ViewModel().data points,
+    ItemsSource = new ViewModel().Data,
     XBindingPath = "Eruptions",
     YBindingPath = "WaitingTime",
     ScatterHeight = 4,
@@ -135,6 +135,33 @@ chart.Series.Add(series);
 {% endtabs %}
 
 ![WPF Scatter Chart](Series_images/wpf-scatter-chart.png)
+
+### Shape type 
+
+The `ShapeType` property is used to change the rendering shape of the scatter series. The available shapes are Cross, Diamond, Ellipse, Hexagon, InvertedTriangle, Pentagon, Plus, Square, Rectangle, and Triangle. The default value is **Ellipse**.
+
+{% tabs %}
+
+{% highlight xaml %}
+
+<syncfusion:ScatterSeries ShapeType="Triangle"></syncfusion:ScatterSeries>
+
+{% endhighlight %}
+
+{% highlight c# %}
+
+ScatterSeries scatterSeries = new ScatterSeries()
+{
+    ShapeType = ShapeType.Triangle
+};
+
+chart.Series.Add(scatterSeries);
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![WPF Scatter Chart Shape Type](Series_images/wpf-scatter-shapetype.png)
 
 ## See also
 
