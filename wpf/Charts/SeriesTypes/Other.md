@@ -188,9 +188,9 @@ The default appearance of the outlier symbol can be customized by using the [`Ou
 
 ## Violin chart
 
-[ViolinSeries]() plots a violin-shaped density curve that represents the distribution of data values. It is similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) chart, but additionally visualizes the probability density of the data, making it easier to identify the distribution shape and data concentration.
+[ViolinSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ViolinSeries.html) plots a violin-shaped density curve that represents the distribution of data values. It is similar to a [BoxAndWhiskerSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html) chart, but additionally visualizes the probability density of the data, making it easier to identify the distribution shape and data concentration.
 
-The [SmoothingFactor]() property controls the smoothness of the violin outline. Higher values produce a smoother density curve, while lower values retain more detail from the underlying distribution. The default value of `SmoothingFactor`is 0.5. The valid range is 0.0 to 1.0.
+The [SmoothingFactor](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ViolinSeries.html#Syncfusion_UI_Xaml_Charts_ViolinSeries_SmoothingFactor) property controls the smoothness of the violin outline. Higher values produce a smoother density curve, while lower values retain more detail from the underlying distribution. The default value of `SmoothingFactor`is 0.5. The valid range is 0.0 to 1.0.
 
 The following code illustrates how to define the violin series in the chart.
 
@@ -222,7 +222,7 @@ chart.Series.Add(violin);
 
 ### Configure the plot mode in a violin chart
 
-The [BoxPlotMode]() property of [ViolinSeries]() determines how quartile values are calculated and displayed in the box plot. The supported plot modes are as follows:
+The [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) property of [ViolinSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ViolinSeries.html) determines how quartile values are calculated and displayed in the box plot. The supported plot modes are as follows:
 
 * [Exclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N+1) * P (N count, P percentile), and the index value starts from 1 in the list.
 * [Inclusive](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxPlotMode.html) – The quartile values are calculated by using the formula (N−1) * P (N count, P percentile), and the index value starts from 0 in the list.
@@ -230,7 +230,7 @@ The [BoxPlotMode]() property of [ViolinSeries]() determines how quartile values 
 
 **Normal**
 
-The following code illustrates how to define the [BoxPlotMode]() value as Normal.
+The following code illustrates how to define the [BoxPlotMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_BoxPlotMode) value as Normal.
 
 {% tabs %}
 
@@ -253,9 +253,9 @@ violin.BoxPlotMode = BoxPlotMode.Normal;
 
 ### Show median and outliers
 
-The median represents the middle value in a dataset. It can be displayed by enabling the [ShowMedian]() property of [ViolinSeries](). By default, the [ShowMedian] property is set to `false`.
+The median represents the middle value in a dataset. It can be displayed by enabling the [ShowMedian](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowMedian) property of [ViolinSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ViolinSeries.html). By default, the [ShowMedian] property is set to `false`.
 
-An outlier is a value that lies either below the lower whisker or above the upper whisker line. It is an observation that is numerically distant from the rest of the data. Outlier values can be displayed by enabling the [ShowOutlier]() property of [ViolinSeries](). By default, the [ShowOutlier]() value is `true`.
+An outlier is a value that lies either below the lower whisker or above the upper whisker line. It is an observation that is numerically distant from the rest of the data. Outlier values can be displayed by enabling the [ShowOutlier](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowOutlier) property of [ViolinSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ViolinSeries.html). By default, the [ShowOutlier](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BoxAndWhiskerSeries.html#Syncfusion_UI_Xaml_Charts_BoxAndWhiskerSeries_ShowOutlier) value is `true`.
 
 The following code example demonstrates how to display the median value and disable outlier points in the violin Series.
 
