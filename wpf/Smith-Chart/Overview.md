@@ -26,6 +26,6 @@ WPF Smith Chart provides a perfect way to visualize data with a high level of us
 * Interactive tooltip support.
 * Interactive legend.
 * Customizable colors.
-* Allows mapping the data from the specified path by achieving the [data binding]() concept.
+* Allows mapping the data from the specified path by achieving the data binding concept.
  
 
