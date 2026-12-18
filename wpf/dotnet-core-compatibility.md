@@ -35,12 +35,14 @@ Below table represents the supported Syncfusion<sup>&reg;</sup> Essential Studio
 <td>No<br/></td>
 <td>No<br/></td>
 <td>No<br/></td>
+<td>No<br/></td>
 </tr>
 
 <tr>
 <td>
 From 20.4 (2022 Vol4) <br/></td>
 <td>Yes<br/></td>
+<td>No<br/></td>
 <td>No<br/></td>
 <td>No<br/></td>
 <td>No<br/></td>
@@ -55,6 +57,7 @@ From 21.1 (2023 Vol1) <br/></td>
 <td>No<br/></td>
 <td>No<br/></td>
 <td>No<br/></td>
+<td>No<br/></td>
 </tr>
 
 <tr>
@@ -63,6 +66,7 @@ From 23.2 (2023 Vol3 SP) <br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
+<td>No<br/></td>
 <td>No<br/></td>
 <td>No<br/></td>
 </tr>
@@ -75,6 +79,7 @@ From 27.2 (2024 Vol3 SP) <br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
 <td>No<br/></td>
+<td>No<br/></td>
 </tr>
 
 <tr>
@@ -84,6 +89,7 @@ From 29.1 (2025 Vol1) <br/></td>
 <td>No<br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
+<td>No<br/></td>
 <td>No<br/></td>
 </tr>
 
@@ -95,6 +101,7 @@ From 31.2 (2025 Vol3 SP) <br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
+<td>No<br/></td>
 </tr>
 
 <tr>
@@ -102,6 +109,7 @@ From 31.2 (2025 Vol3 SP) <br/></td>
 From 35.2 (2026 Vol3 SP) <br/></td>
 <td>No<br/></td>
 <td>No<br/></td>
+<td>Yes<br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
 <td>Yes<br/></td>
