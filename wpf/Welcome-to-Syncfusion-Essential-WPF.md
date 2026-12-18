@@ -7,7 +7,7 @@ control: Overview
 documentation: ug
 ---
 
-> Beginning with 2027 Volume 1, WinForms, WPF, WinUI, and Document Processing Libraries will no longer support .NET Framework 4.6.2, .NET 8, and .NET 9. To continue receiving updates and support, we recommend upgrading to .NET Framework 4.7 or later or .NET 10 or later.
+> Beginning with 2027 Volume 1, WinForms, WPF, and Document Processing Libraries will no longer support .NET Framework 4.6.2, .NET 8, and .NET 9. To continue receiving updates and support, we recommend upgrading to .NET Framework 4.7 or later or .NET 10 or later.
 
 # About Syncfusion® WPF Essential Studio Controls
 
