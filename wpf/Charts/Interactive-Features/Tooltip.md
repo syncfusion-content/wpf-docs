@@ -762,11 +762,11 @@ These methods support Cartesian typed series that use X and Y axes, such as line
 
 #### Show(ChartSeriesBase, Point)
 
-Use `Show(ChartSeriesBase, Point)` method to show the tooltip for a specific series.
+Use [Show(ChartSeriesBase, Point)](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_Show_Syncfusion_UI_Xaml_Charts_ChartSeriesBase_System_Windows_Point_) method to show the tooltip for a specific series.
 
-* `series` - The series whose tooltip should be displayed. Its `ShowTooltip` property must be `true`.
-* `point` - The plot-area location of the data point. Convert the X and Y values to plot-area coordinates with `ValueToPoint`.
-* The method returns `true` when the tooltip is shown or scheduled by `InitialShowDelay`; otherwise, it returns `false`.
+* `series` - The series whose tooltip should be displayed. Its [ShowTooltip](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartSeriesBase.html#Syncfusion_UI_Xaml_Charts_ChartSeriesBase_ShowTooltip) property must be `true`.
+* `point` - The plot-area location of the data point. Convert the X and Y values to plot-area coordinates with [ValueToPoint](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartBase.html#Syncfusion_UI_Xaml_Charts_ChartBase_ValueToPoint_Syncfusion_UI_Xaml_Charts_ChartAxis_System_Double_).
+* The method returns `true` when the tooltip is shown or scheduled by [InitialShowDelay](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_InitialShowDelay); otherwise, it returns `false`.
 
 {% tabs %}
 
@@ -791,15 +791,15 @@ bool tooltipShown = chartTooltipBehavior.Show(columnSeries, new Point(xPoint, yP
 {% endtabs %}
 
 
-N> For transposed series, such as `BarSeries`, pass `Point.X` and `Point.Y` in the same way as for other series. The behavior swaps the coordinates internally.  Use `Show(series, point)` when overlapping series require a specific tooltip.
+N> For transposed series, such as [BarSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.BarSeries.html), pass `Point.X` and `Point.Y` in the same way as for other series. The behavior swaps the coordinates internally.  Use `Show(series, point)` when overlapping series require a specific tooltip.
 
 #### Show(double, double)
 
-Use `Show(double, double)` method to show a tooltip without specifying a series. The method shows the tooltip for the top-most visible series that contains a data point at the location.
+Use [Show(double, double)](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_Show_System_Double_System_Double_) method to show a tooltip without specifying a series. The method shows the tooltip for the top-most visible series that contains a data point at the location.
 
-* `xPoint` - The plot-area X-coordinate of the data point. Convert the X value to plot-area coordinates with `ValueToPoint`.
-* `yPoint` - The plot-area Y-coordinate of the data point. Convert the Y value to plot-area coordinates with `ValueToPoint`.
-* The method returns `true` when the tooltip is shown or scheduled by `InitialShowDelay`; otherwise, it returns `false`.
+* `xPoint` - The plot-area X-coordinate of the data point. Convert the X value to plot-area coordinates with [ValueToPoint](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartBase.html#Syncfusion_UI_Xaml_Charts_ChartBase_ValueToPoint_Syncfusion_UI_Xaml_Charts_ChartAxis_System_Double_).
+* `yPoint` - The plot-area Y-coordinate of the data point. Convert the Y value to plot-area coordinates with [ValueToPoint](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartBase.html#Syncfusion_UI_Xaml_Charts_ChartBase_ValueToPoint_Syncfusion_UI_Xaml_Charts_ChartAxis_System_Double_).
+* The method returns `true` when the tooltip is shown or scheduled by [InitialShowDelay](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_InitialShowDelay); otherwise, it returns `false`.
 
 {% tabs %}
 
@@ -818,16 +818,16 @@ bool tooltipShown = chartTooltipBehavior.Show(xPoint, yPoint);
 
 N> Call the `Show` methods after the chart is loaded. The location must contain a visible data point, and the series must have `ShowTooltip` set to `true`. If the location has no data point or the chart is not loaded, or the series is not part of the chart, the method returns `false`.
 
-T> The existing `ShowDuration`, `InitialShowDelay`, `EnableAnimation`, `TooltipTemplate`, and tooltip alignment settings apply to programmatically displayed tooltips in the same way as hover tooltips.
+T> The existing [ShowDuration](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_ShowDuration), [InitialShowDelay](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_InitialShowDelay), [EnableAnimation](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_EnableAnimation), [TooltipTemplate](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartSeriesBase.html#Syncfusion_UI_Xaml_Charts_ChartSeriesBase_TooltipTemplate), and tooltip alignment settings apply to programmatically displayed tooltips in the same way as hover tooltips.
 
 The Y value passed to `ValueToPoint` differs for some series:
 
 * For 100% stacking series, pass the cumulative percentage value, not the raw view-model Y value.
-* For `HistogramSeries`, pass a location inside the bin, such as the bin center X and bin frequency Y. Convert the bin values with `ValueToPoint`.
+* For [HistogramSeries](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.HistogramSeries.html), pass a location inside the bin, such as the bin center X and bin frequency Y. Convert the bin values with `ValueToPoint`.
 
 ### Hide Method
 
-Use the `Hide` method to remove the tooltip currently displayed in the chart and stop its timers.
+Use the [Hide](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_Hide) method to remove the tooltip currently displayed in the chart and stop its timers.
 
 {% tabs %}
 
@@ -840,7 +840,7 @@ chartTooltipBehavior.Hide();
 
 {% endtabs %}
 
-N> The tooltip remains visible for the duration specified by `ShowDuration` and is dismissed automatically when the duration expires.
+N> The tooltip remains visible for the duration specified by [ShowDuration](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Charts.ChartTooltipBehavior.html#Syncfusion_UI_Xaml_Charts_ChartTooltipBehavior_ShowDuration) and is dismissed automatically when the duration expires.
 
 ## See also
 
