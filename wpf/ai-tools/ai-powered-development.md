@@ -71,7 +71,7 @@ I need a Syncfusion WPF DataGrid component with the following specifications:
 - Implementation language: C# with XAML
 - Dependencies: Identify and use the correct from https://help.syncfusion.com/wpf/control-dependencies
 
-Reference: https://help.syncfusion.com/wpf/datagrid/getting-started
+Reference: https://help.syncfusion.com/grid-sdk/wpf/data-grid/getting-started
 ```
 
 ### IDE-Based AI
