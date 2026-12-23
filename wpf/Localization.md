@@ -73,6 +73,29 @@ N> Consider, you are using `SfDataGrid` and `Ribbon` in your application. Then, 
 
 N> Download demo from the [GitHub](https://github.com/SyncfusionExamples/wpf-datagrid-localization).
 
+## Localization using resource files from different assemblies or namespaces
+
+By default, Syncfusion<sup>&reg;</sup> WPF controls read the localized resource file from the executing assembly and its default namespace. The control finds them with the [Assembly.GetExecutingAssembly](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.assembly.getexecutingassembly) method.
+
+If you keep the resource file in a different assembly or namespace, tell the control where to find it. Do this before the control is created, so call it before `InitializeComponent()`.
+
+N> Each Syncfusion<sup>&reg;</sup> library has its own resource wrapper class for this setting. For example, `SfSunburstChart` uses [SunburstChartResourceWrapper.SetResources](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.SunburstChart.SunburstChartResourceWrapper.html#Syncfusion_UI_Xaml_SunburstChart_SunburstChartResourceWrapper_SetResources_System_Reflection_Assembly_System_String_). The next example uses `SfSunburstChart`. For other controls, use the resource wrapper of the library that contains the control.
+
+{% tabs %}
+
+{% highlight c# %}
+
+public MainWindow()
+{
+    System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("de-DE");            
+    Syncfusion.UI.Xaml.SunburstChart.SunburstChartResourceWrapper.SetResources("Assembly_name", "namespace_name");
+    InitializeComponent();
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
 ## Editing default culture strings
 
 You can change default strings of any control by adding the default .resx files ([from GitHub](https://github.com/syncfusion/wpf-controls-localization-resx-files)) to the `Resources` folder of your application. If added, Syncfusion<sup>&reg;</sup> WPF controls read the default strings from the .resx files of the application. 
