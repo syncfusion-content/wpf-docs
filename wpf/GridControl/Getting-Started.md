@@ -19,7 +19,7 @@ The Essential Studio<sup>®</sup> for WPF is comprised of following three types 
 * [SfDataGrid](https://www.syncfusion.com/wpf-controls/datagrid) and GridDataControl (classic)
 * [SfTreeGrid](https://www.syncfusion.com/wpf-controls/treegrid) and GridTreeControl (classic)
 
-N> Refer [Choose between different Grid's](https://help.syncfusion.com/wpf/datagrid/overview#choose-between-different-grids) to take closer look at the characteristics of each of these controls. 
+N> Refer [Choose between different Grid's](https://help.syncfusion.com/grid-sdk/wpf/data-grid/overview#choose-between-different-grids) to take closer look at the characteristics of each of these controls. 
 
 ## Adding the Grid Control to a WPF Application
 

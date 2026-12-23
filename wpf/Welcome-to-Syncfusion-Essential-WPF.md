@@ -39,7 +39,7 @@ N> The name of the Visual Studio Toolbox entry provided when the common control 
 			SMART COMPONENTS<br/>
 		</td>
 		<td>
-			<a href="https://help.syncfusion.com/wpf/smart-datagrid/getting-started" aria-label="Open the SmartDataGrid Documentation">SmartDataGrid </a><br/>
+			<a href="https://help.syncfusion.com/grid-sdk/wpf/smartdatagrid/getting-started" aria-label="Open the SmartDataGrid Documentation">SmartDataGrid </a><br/>
 		</td>
 	</tr>
 	<tr>
@@ -47,12 +47,12 @@ N> The name of the Visual Studio Toolbox entry provided when the common control 
 			GRID<br/>
 		</td>
 		<td>
-			<a href="https://help.syncfusion.com/wpf/datagrid/getting-started" aria-label="Open the DataGrid Documentation">DataGrid </a><br/>
+			<a href="https://help.syncfusion.com/grid-sdk/wpf/data-grid/getting-started" aria-label="Open the DataGrid Documentation">DataGrid </a><br/>
 		</td>
 	</tr>
 	<tr>
 		<td>
-			<a href="https://help.syncfusion.com/wpf/treegrid/getting-started" aria-label="Open the TreeGrid Documentation">TreeGrid</a><br/>
+			<a href="https://help.syncfusion.com/grid-sdk/wpf/tree-grid/getting-started" aria-label="Open the TreeGrid Documentation">TreeGrid</a><br/>
 		</td>
 	</tr>
 	<tr>
