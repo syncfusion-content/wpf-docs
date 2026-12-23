@@ -73,7 +73,7 @@ N> Consider, you are using `SfDataGrid` and `Ribbon` in your application. Then, 
 
 N> Download demo from the [GitHub](https://github.com/SyncfusionExamples/wpf-datagrid-localization).
 
-## Localize when the resource file present in different assembly or different namespace?
+## Localization using resource files from different assemblies or namespaces
 
 By default, Syncfusion<sup>&reg;</sup> WPF controls read the localized resource file from the executing assembly and its default namespace. The control finds them with the [Assembly.GetExecutingAssembly](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.assembly.getexecutingassembly) method.
 
