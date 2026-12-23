@@ -44,7 +44,7 @@ This section explains you how to edit the MultiColumn Dropdown structure in Expr
 
 	The Create style Resources dialog prompts you to enter the name or change the name for your style, as well as to choose the location for the Style.
 
-Now, press ‘Ok’. Expression Blend generates the style of the MultiColumn Dropdown in the Resource section. You can edit the generated code in the XAML view.
+	Now, press ‘Ok’. Expression Blend generates the style of the MultiColumn Dropdown in the Resource section. You can edit the generated code in the XAML view.
 
 2. Create Empty- create an empty style for the MultiColumn Dropdown. When you select this option, the same Create style Resources dialog opens. You should enter the name or change the name of style and choose the location for the Style.                   
 
@@ -73,8 +73,8 @@ This section explain you how to edit a MultiColumn Dropdown style in Visual Stud
 
 	The Create ControlTemplate Resources dialog prompts you to enter the name or change the name for your style, as well as to choose the location for the style. 
 
-Now press ‘Ok’. Visual Studio generates the style of MultiColumn Dropdown in the Resource section. You can edit the generated code in the XAML view.
+	Now press ‘Ok’. Visual Studio generates the style of MultiColumn Dropdown in the Resource section. You can edit the generated code in the XAML view.
 
 2. Create Empty- Create an empty style for the MultiColumn Dropdown. When you select this option, the same Create ControlTemplate Resources dialog opens. Enter the name or change the name of style and choose the location for the style.            
-Now press ‘Ok’. Visual Studio generates the empty style of MultiColumn Dropdown in the Resource section. You can edit the generated code in the XAML view.
+	Now press ‘Ok’. Visual Studio generates the empty style of MultiColumn Dropdown in the Resource section. You can edit the generated code in the XAML view.
 

@@ -24,7 +24,7 @@ You can [refer here](http://help.syncfusion.com/wpf/sfdatagrid/overview) to know
 
 ## Assembly deployment
 
-The following list of assemblies needs to be added as reference to use `MultiColumn Dropdown` in any application,
+The following list of assemblies needs to be added as reference to use `SfMultiColumnDropDownControl` control in any application,
 
 <table>
 <tr>
@@ -48,7 +48,7 @@ Syncfusion.Data.WPF assembly contains fundamental and base classes for Collectio
 Syncfusion.SfGrid.WPF
 </td>
 <td>
-Syncfusion.SfGrid.WPF assembly contains classes that handles all UI operations of MultiColumn Dropdown, DropDownGrid. MultiColumn Dropdown present in Syncfusion.UI.Xaml.Grid namespace. This namespace also added in <b>http://schemas.syncfusion.com/wpf</b> Syncfusion<sup>®</sup> WPF schema.
+Syncfusion.SfGrid.WPF assembly contains classes that handles all UI operations of MultiColumn Dropdown, DropDownGrid. SfMultiColumnDropDownControl control present in Syncfusion.UI.Xaml.Grid namespace. This namespace also added in <b>http://schemas.syncfusion.com/wpf</b> Syncfusion<sup>®</sup> WPF schema.
 </td>
 </tr>
 </table>
@@ -56,7 +56,7 @@ Syncfusion.SfGrid.WPF assembly contains classes that handles all UI operations o
 
 ## Creating simple application with MultiColumn Dropdown
 
-In this walk through, you will create WPF application that contains `MultiColumn Dropdown`. 
+In this walk through, you will create WPF application that contains `SfMultiColumnDropDownControl`. 
 
 1. [Creating project](#Creating-the-project)
 2. [Adding control via Designer](#Adding-control-via-Designer)
