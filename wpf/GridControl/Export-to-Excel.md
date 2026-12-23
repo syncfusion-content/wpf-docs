@@ -13,7 +13,7 @@ This section explains about Exporting to Excel and its features of WPF Excel-lik
 
 ## Exporting to Excel
 
-The GridExcelConverter class provides support for exporting data from a Excel-like Grid to an Excel spreadsheet for verification and/or computation. This control copies the Grid's styles and formats to Excel automatically. The GridExcelConverter class is derived from GridExcelConverterBase. The XlsIO libraries are used to support the conversion of the grid contents to Excel. Following assembly files must be added along with the default assembly files in the reference folder:
+The GridExcelConverter class provides support for exporting data from an Excel-like Grid to an Excel spreadsheet for verification and/or computation. This control copies the Grid's styles and formats to Excel automatically. The GridExcelConverter class is derived from GridExcelConverterBase. The XlsIO libraries are used to support the conversion of the grid contents to Excel. Following assembly files must be added along with the default assembly files in the reference folder:
 
 * Syncfusion.XlsIO.Base
 * Syncfusion.XlsIO.WPF  
@@ -21,7 +21,7 @@ The GridExcelConverter class provides support for exporting data from a Excel-li
 
 ### Features
 
-There are three options for exporting a Excel-like Grid: 
+There are three options for exporting an Excel-like Grid: 
 
 * Converting the entire content of a grid
 * Converting a selected content of the grid
@@ -127,7 +127,7 @@ N> Download demo application from [GitHub](https://github.com/syncfusion/wpf-dem
 
 ## Exporting to CSV
 
-The ExportToCSV method of the GridModelExportExtensions class enables a Excel-like Grid to be easily exported to CSV format.
+The ExportToCSV method of the GridModelExportExtensions class enables an Excel-like Grid to be easily exported to CSV format.
 
 To enable exporting, the following .dll files must be added along with the default .dll files in the reference folder:
 
@@ -139,14 +139,14 @@ To enable exporting, the following .dll files must be added along with the defau
 
 ### Export Options
 
-There are two options for exporting a Excel-like Grid:
+There are two options for exporting an Excel-like Grid:
 
 1. Export Whole Grid – which exports an entire grid to CSV format.
 2. Export Selected Range – which exports only a selected range to CSV format.
 
 ### Export Whole Grid 
 
-You can convert the entire content of a Excel-like Grid to a CSV file by using the following code:
+You can convert the entire content of an Excel-like Grid to a CSV file by using the following code:
 
 {% tabs %}
 {% highlight c# %}

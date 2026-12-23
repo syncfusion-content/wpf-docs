@@ -17,7 +17,7 @@ Essential<sup>®</sup> Grid WPF provides an in-built support for Excel Importing
 * Import the freeze pane—imports the frozen row and frozen columns to GridControl.
 * Imports the Hyperlink—imports the hyperlinks (Url and the worksheet navigation) to GridControl.
 * Improving Performance—Excel Importing feature supports the virtualization. By using this you can optimize the performance.
-* Run-time Features—Imports the comments from the excel worksheet to GridControl.
+* Run-time Features—Imports the comments from the excel worksheet to Excel-like Grid.
 
 The following assemblies are needs to be added for importing the Excel to Excel-like Grid.
 
@@ -163,7 +163,7 @@ NA</td></tr>
 
 ##  Adding Excel Importing to an Application 
 
-You can Import the entire Excel Spreadsheet to a Excel-like Grid. You can also import the Excel97to2003 and Excel2007to2010 formats
+You can Import the entire Excel Spreadsheet to an Excel-like Grid. You can also import the Excel97to2003 and Excel2007to2010 formats
 
 In order to import the single sheet to Excel-like Grid, open the file and pass this file as stream to the ImportFromExcel method as illustrated in the following code snippet:
 
@@ -178,9 +178,9 @@ this.gridControl.Model.ImportFromExcel(new MemoryStream(file));
 {% endtabs %}
 
 
-### Importing the entire workbook to a Excel-like Grid
+### Importing the entire workbook to an Excel-like Grid
 
-To import the entire workbook to a Excel-like Grid, initially you have to open the workbook by using the XlsIO library as shown in the following code snippet:
+To import the entire workbook to an Excel-like Grid, initially you have to open the workbook by using the XlsIO library as shown in the following code snippet:
 
 {% tabs %}
 {% highlight c# %}
@@ -295,7 +295,7 @@ e.Handled = true;
 {% endhighlight  %}
 {% endtabs %}
 
-### Enable the ExcelLikeFrozen Row and Column in a Excel-like Grid
+### Enable the ExcelLikeFrozen Row and Column in an Excel-like Grid
 
 To enable the thick borders to indicate the Excel like freeze panes, you have to set the ExcelLikeFreezePane property as true as show in the following code snippet.
 

@@ -76,7 +76,7 @@ Instead of adding it through a designer such a Visual Studio, you can add the Ex
 {% endcapture %}
 {{ codesnippet1 | OrderList_Indent_Level_1 }}
       
-4. Create ScrollViewer and GridControl in code. 
+4. Create ScrollViewer and Excel-like Grid in code. 
 
 5. To add the grid to the view, add Excel-like Grid as content of ScrollViewer and then add the ScrollViewer as a child of layoutRoot (Grid).
 
