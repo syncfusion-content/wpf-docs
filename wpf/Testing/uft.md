@@ -98,45 +98,48 @@ You can also browse to choose a location by clicking Browse.
 10.Click Install to continue with the installation.
 
 ## Enabling add-on support in UFT
-You have to installed WPF Add-in while installing UFT by choosing below option.
+During UFT installation, you must select the .NET Add-in and ALM Plugin using the options shown below.
 
-![Select the needed feature to install QTP setup](uft_images/uft_img6.png)
+![Select the needed feature to install UFT setup](uft_images/uft_img6.png)
+![Select the needed feature to install UFT setup](uft_images/uft_img6.1.png)
 
-UFT - WPF Add-in installation
 
 ## Configuring add-in assemblies for different .NET framework version
 
 You need to configure Syncfusion add-in assemblies based on the framework version of the application that you are trying to automate. 
 For example, below are the steps to configure the custom add-in assemblies of syncfusion for SfDataGrid.
 
-1. You need to ensure that **Syncfusion.CNG**and **SyncfusionTestObjects.XML**files are in the following location,
-C:\Program Files\HP\QuickTestProfessional\dat\Extensibility\WPF\Syncfusion
-C:\Program Files\HP\QuickTestProfessional\dat\Extensibility\WPF\
+1. You need to ensure that **Syncfusion.cfg**, **ConfigFile.xsd** and **SyncfusionTestObjects.xml** files are in the following location,
+C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF\Syncfusion
+C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF
 
-2. Also, ensure that**Syncfusion.SfGridQTP.WPF.dll and Syncfusion.GridExt.WPF.dll**are in the following location,
-C:\Program Files\HP\QuickTest Professional\dat\Extensibility\WPF\Syncfusion
+2. Also, ensure that **Syncfusion.SfGridQTP.WPF.dll and Syncfusion.GridExt.WPF.dll** are in the following location,
+C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF\Syncfusion
 
-3. When your system does not contain **Syncfusion.CNG , SyncfusionTestObjects.XML and**
-**Syncfusion.SfGridQTP.WPF.dll**files in the above mentioned location, you have to copy the files from the below location based on the framework version of the application you are trying to automate,
-C:\Program Files\Syncfusion\Essential QTP\{{ site.releaseversion }}\WPF\bin\
+3. When your system does not contain **Syncfusion.cfg**, **ConfigFile.xsd** and **SyncfusionTestObjects.xml** files in the above mentioned location, you have to copy the files from the below location based on the framework version of the application you are trying to automate.
+C:\Program Files (x86)\Syncfusion\Essential QTP\{{ site.releaseversion }}\WPF\Assemblies\
+
+N> The Syncfusion Add-in will appear in the OpenText Functional Testing – Add-in Manager window when launching OpenText Functional Testing only if the required files (**Syncfusion.cfg**, **ConfigFile.xsd** and **SyncfusionTestObjects.xml**) are present in the appropriate locations mentioned below:
+C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF\Syncfusion
+C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF
 
 ### Configuring add-in based on your application framework version
 
 By Default, Syncfusion QTP or UFT add-in configured based on the higher Framework version installed in your machine. if you have developed your application is lower framework version, you to configure the right version assemblies as below,
 
 1. Copy the custom add-in assemblies of Syncfusion from the below installed location based on the framework version of application you are trying to automate,
-C:\Program Files\Syncfusion\Essential QTP\{{ site.releaseversion }}\WPF\bin\ &lt;Version&gt;
+C:\Program Files (x86)\Syncfusion\Essential QTP\{{ site.releaseversion }}\WPF\Assemblies\ &lt;Version&gt;
 
 2. Paste the copied assemblies to below location, 
-C:\ProgramFiles\HP\QuickTestProfessional\data\Extensibility\WPF\Syncfusion\
+C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF\Syncfusion
 
 ## Create, Record and Run the tests
 
 ### Creating a new Test
-1.Open QTP by double-clicking the QuickTest Professional icon.
+1.Open UFT by double-clicking the OpenText Functional Testing Icon.
 
 N>
-The QuickTest Professional – Add-in Manager window is displayed.
+The OpenText Functional Testing – Add-in Manager window appears.
 
 2.Select the WPF check box under the Add-in header. This ensures that WPF add-in is installed. Also, you need to check the Syncfusion add-in to detect the Syncfusion Controls. When it is not selected, you cannot access the Syncfusion controls.
 
@@ -145,51 +148,57 @@ The QuickTest Professional – Add-in Manager window is displayed.
 3.Click OK.
 
 N>
-The QuickTest Professional – [Start Page] window opens. There are two tabs namely Start Page and Test in the main pane of the window. The content under the Start Page tab is displayed by default.
+The OpenText Functional Testing – [Start Page] window opens.
 
-![Shows the default QTP page](uft_images/uft_img8.png)
+![Shows the default UFT page](uft_images/uft_img8.png)
 
-4.Click the New Test icon in the Start Page.
+4.Click the File tab at the top menu, select New, and then click Test. 
 
-![Click the new test icon in QTP starting page](uft_images/uft_img9.png)
+![Creating New Test in UFT](uft_images/uft_img9.png)
 
-5.A new test is created. You can also create a new test by selecting the Test tab in the main pane of the window or Test sub-menu under the New menu in the menu bar.
-6.Click Record in the toolbar to start the recording.
+5.The New GUI Test window appears. Enter the Name, Location, and Solution Name, then click Create.
 
-![Show the new test is created in QTP](uft_images/uft_img10.png)
+![New GUI Test window in UFT](uft_images/uft_img9.1.png)
+
+6.A new test is created. 
+![New GUI Test](uft_images/uft_img10.png)
+
+You can also create a new test by clicking Create New on the Start page or by selecting the New icon in the top-left corner of the toolbar, as shown in the screenshot below.
+
+![Creating New Test in UFT](uft_images/uft_img10.1.png)
+
+7.Click the Record icon on the toolbar to start recording.
+
+![Record option on the toolbar](uft_images/uft_img10.2.png)
 
 N>
 Record and Run Settings dialog box opens.
 
-![WPF UFT displays open the Record and Run Settings dialog box](uft_images/uft_img11.png)
-
-7.Select the Windows Application tab.
+8.Select the Windows Application tab.
 
 N>
 The content under the tab is displayed.
 
-![Show the content under the tabs while recording the test](uft_images/uft_img12.png)
+![WPF UFT displays open the Record and Run Settings dialog box](uft_images/uft_img11.png)
 
 N>
 The Record and run only option is selected by default.
 
-8.Select the following checkbox to ensure that only the applications opened by QuickTest and added applications are tested.
+9.Select the following checkbox to ensure that only the applications opened by QuickTest and added applications are tested.
 
       1. Applications opened by Quick Test
       2. Applications opened via the Desktop (by the Window shell)
       3. Applications specified below
       
-9.To add an application for testing, click the + button in the Application details.
+10.To add an application for testing, click the + button in the Application details.
 
 N>
 The Application Details dialog box opens.
 
-![Show the application details dialog box](uft_images/uft_img13.png)
+11.For Application and working folder field, browse and select the path of the application that has to be tested by clicking the browse button.
 
-10.For Application field, browse and select the path of the application that has to be tested by clicking ![Browse and select the path of application field while clicking button in WPF QTP](uft_images/uft_img14.png)
-button.
-11.For working folder field, browse and select the path of the working folder by clicking ![Browse and select the path of working folder field while clicking button in WPF QTP](uft_images/uft_img15.png)
-button.
+![Show the application details dialog box](uft_images/uft_img12.png)
+
 12.Select the Launch application check box, to launch the application immediately after clicking OK.
 13.Select Include descendant processes check box, to include all the processes that are descendant to the current process.
 
@@ -199,11 +208,11 @@ Both Launch application and Include descendant processes check boxes are selecte
 14.Click OK.
 
 N>
-The path of the application and working folder are displayed in the Application details frame as     shown in the following screenshot.
+The path of the application and working folder are displayed in the Application details frame as shown in the following screenshot.
 
-![Show the Record and Run Settings dialog of QTP](uft_images/uft_img16.png)
+![Show the Record and Run Settings dialog of QTP](uft_images/uft_img13.png)
 
-15.Click OK.
+15.Click Apply, then click OK.
 
 N>
 The recording starts. The application in the given path is opened as shown in the following screenshot.
@@ -218,7 +227,9 @@ On recording, all the user actions performed in the control are just noted with 
 ![Show the Run dialog window of QTP](uft_images/uft_img18.png)
 
 ### Editing a Test
-The editing of a test can be done either in the Keyword view or in the Expert view. You can switch between these views by selecting the required tab at the bottom left of the QTP screen.
+A test can be edited in either the Keyword View or the Expert View. You can switch between these views using the toolbar icon shown below.
+
+![Keyword View or the Expert View Toggle of QTP](uft_images/uft_img20.png)
 
 ### Editing in Expert View
 This view is especially provided for the experts in VB Script. In the Expert view, the VB scripts are generated while recording. You can also manually write scripts to the existing scripts in this view. So, this view can be used as a tool for managing the testing process in a more controlled manner. You can add scripts to trigger events manually.
@@ -230,29 +241,28 @@ The following image shows adding a script line to the Expert View pane.
 ### Editing in Keyboard View
 The keyword view is meant for people with no expertise in VB scripts. Keyword view contains the controls used, the user-actions or operations performed, values involved in the operation and the documentation summary in a table format. The controls used are listed under the Item header in a tree-view format as shown in the following screenshot:
 
-![Shows adding a script line to the keyboard view pane](uft_images/uft_img20.png)
+![Shows adding a script line to the keyboard view pane](uft_images/uft_img20.1.png)
 
 ### Saving a Test
-Saving a test is as simple as saving any other document or picture. To save a test:
 
-1.Click the Save button in the toolbar. The Save Test dialog box opens.
-
+Saving a test is similar to saving any other document or file. To save a test, follow these steps:
+1.Click the File tab to access the save options. Select Save Test As. 
 ![Save the test result of QTP](uft_images/uft_img21.png)
+2.The Save Test As dialog box appears.
+![Save Test As dialog box](uft_images/uft_img21.1.png)
+3.Select the location where you want to save the test from the Look in drop-down list.
+4.Enter the desired file name in the File name text box.
+5.Click Save.
+6.The test is saved successfully.
 
-2.Select the location, to save the file from the Look in drop-down list. 
-3.Type the name of the file to be saved in the File name text box. 
-4.Click Save. 
-5.The test is saved.
 
 ### Running a Saved Test
-The tests that have been saved can be replayed later. For running such tests:
-1.Click Open on the toolbar.
-
+Saved tests can be replayed later. To run a saved test, follow these steps:
+1.Click the File tab, select Open, and then click Test.
+![Opening the Saved Test File ](uft_images/uft_img22.png)
 N> The Open Test dialog box opens with a list of saved tests.
-
-![Save the result after run the test case in QTP](uft_images/uft_img22.png)
-
 2.Select the required test. 
+![Open Test dialog box](uft_images/uft_img22.1.png)
 3.Click Open.
 
 N>
@@ -1228,8 +1238,6 @@ Void
 </tr>
 </table>
 
-![Testing the GridDataControl in QTP](uft_images/uft_img26.png)
-
 ## GridTreeControl
 <table>
 <tr>
@@ -1319,8 +1327,6 @@ Void
 </td>
 </tr>
 </table>
-
-![Testing the GridTree control in QTP](uft_images/uft_img27.png)
 
 ## Grid Control
 <table>
