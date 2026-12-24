@@ -17,7 +17,7 @@ SfDataPager supports the following UIAutomation,
 ## Coded UI
 
 
-SfDataPager supports CodedUITest automation that helps you to create an automation test with SfDataPager elements and record the sequence of actions.
+The SfDataPager supports CodedUITest automation that helps you to create an automation test with its elements and record the sequence of actions.
 
 There are three levels of support in CodedUITest for the control.
 
@@ -72,7 +72,7 @@ SfDataPager</td><td>
 
 ## Quick Test Professional
 
-SfDataPager supports QTP test. You can record the actions performed in the control by the corresponding method name 
+The SfDataPager supports QTP test. You can record the actions performed in the control by the corresponding method name 
 with Syncfusion<sup>®</sup> namespace. To know more about QTP test, refer to the [link](http://help.syncfusion.com/wpf/sfdatagrid/ui-automation#quick-test-professional-qtp)
 
 The following screenshot displays the QTP Test for the control.

@@ -199,7 +199,7 @@ public class ViewModel
 {% endcapture %}
 {{ codesnippet3 | OrderList_Indent_Level_1 }}
 
-7. Set the ViewModel instance as DataContext to window. Now, you can bind the data collection to the Source property.
+7. Set the ViewModel instance as DataContext to window. Now, you can bind the data collection to the Source property of the control.
 
 {% capture codesnippet4 %}
 {% tabs %}
@@ -253,7 +253,7 @@ The following screenshot displays the output for Implementation of the SfDataPag
 
 ## Theme
 
-SfDataPager supports various built-in themes. Refer to the below links to apply themes for it,
+SfDataPager supports various built-in themes. Refer to the below links to apply themes for the control,
 
   * [Apply theme using SfSkinManager](https://help.syncfusion.com/wpf/themes/skin-manager)
 	

@@ -92,7 +92,7 @@ The following screenshot displays the output for AutoEllipsisText changed as …
 
 ## AccentBrush
 
-AccentBrush properties are used to decorate the SfDataPager control with a solid color. There are two AccentBrush properties in the SfDataPager control:
+AccentBrush properties are used to decorate the SfDataPager control with a solid color. There are two AccentBrush properties in the control:
 
 * AccentBackground – Property that is applied to the background color for NavigationButtons and current selected numeric page button. By default, it set to DarkGray.
 * AccentForeground – Property that is applied to the foreground color for the current selected numeric page button. By default, it set to White.
@@ -163,7 +163,7 @@ The following screenshot displays the output of NumericButtonStyle.
 
 ## Display Modes
 
-The SfDataPager control allows you to choose the elements that are visible in the control. This can be achieved by using the DisplayMode property.The following table explains the PageDisplayMode enum values.
+The SfDataPager control allows you to choose the elements that are visible in it. This can be achieved by using the DisplayMode property.The following table explains the PageDisplayMode enum values.
 
 
 <table>

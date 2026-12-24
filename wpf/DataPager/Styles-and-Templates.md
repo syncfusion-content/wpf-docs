@@ -84,7 +84,7 @@ This section explains how to edit the style of SfDataPager in Visual Studio Desi
 
 The Create style Resources dialog prompts you to enter the name or change the name for your style, as well as to choose the location for the style.
 
-When OK is pressed, Visual Studio generate the style of SfDataPager in the Resource section.The control style of the SfDataPager control is loaded in the XAML . You can edit the generated XAML in the XAML view.
+When OK is pressed, Visual Studio generate the style of SfDataPager in the Resource section. The control style is loaded in the XAML . You can edit the generated XAML in the XAML view.
 
 * Create Empty- create an empty style for the control. When you select this option, the Create style Resources dialog opens. You can enter the name or change the name of style and choose the location where your style is defined.
 
