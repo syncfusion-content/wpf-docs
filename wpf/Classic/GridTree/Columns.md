@@ -549,7 +549,7 @@ emp.Document = doc;
 
 
 
-GridTree RichText Cell Type
+GridTreeControl RichText Cell Type
 {:.caption}
 
 ### ExpanderCell
@@ -604,7 +604,7 @@ private void treeGrid_RequestNodeImage(object sender, GridTreeRequestNodeImageEv
 
 
 
-GridTree ExpanderCell with Image
+GridTreeControl ExpanderCell with Image
 {:.caption}
 
 ### DataTemplate
