@@ -114,7 +114,7 @@ The remote HTTPS connection provides documentation search, package upgrade plann
 
 **Option 2: Install Component Skills**
 
-The [Syncfusion Skills installation](https://help.syncfusion.com/wpf/skills/component-skills) provides reference documents stored directly in your project. These files allow the AI to read specific WPF implementation patterns during code generation, ensuring consistent implementation and best practices across your development team.
+The [Syncfusion Skills installation](https://help.syncfusion.com/wpf/skills) provides reference documents stored directly in your project. These files allow the AI to read specific WPF implementation patterns during code generation, ensuring consistent implementation and best practices across your development team.
 
 **What they include:**
 - Best practices for each component family
