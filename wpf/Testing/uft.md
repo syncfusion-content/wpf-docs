@@ -52,7 +52,7 @@ The following table lists the operating systems supported by recent versions of 
 | Microsoft Windows 10 (32-bit and 64-bit) | 21H1, 21H2, and 22H2 |
 | Microsoft Windows Server | 2016, 2019, 2022, and 2025 |
 
-N> Operating system compatibility varies depending on the UFT version. Windows 11 version 25H2 is supported by UFT 26.3 but is not listed for UFT 25.2. Windows 10 remains listed in the UFT compatibility matrix, although OpenText has announced that maintenance for Windows 10 compatibility will cease in an upcoming release. For detailed compatibility information, refer to the official [OpenText Functional Testing Support Matrix](https://admhelp.microfocus.com/uft/en/latest/UFT_Help/Content/Landing_Pages/pam.htm).
+N> Operating system compatibility varies depending on the UFT version. Windows 11 version 25H2 is supported by UFT 26.3 but is not listed for UFT 25.2. Windows 10 remains listed in the UFT compatibility matrix, although OpenText has announced that maintenance for Windows 10 compatibility will cease in an upcoming release. For detailed compatibility information, refer to the official [OpenText Functional Testing Support Matrix](https://admhelp.microfocus.com/uft/en/26.1-26.3/UFT_Help/Content/Landing_Pages/pam.htm).
 
 ## Installation
 You can download the QTP Essential Test Studio and install using the below steps,
