@@ -7,20 +7,22 @@ control: Testing
 documentation: ug
 ---
 # How to test WPF controls using UFT
-UFT (formerly known as HP Quick Test Professional - QTP) is an automated testing software designed for testing various software applications and environments. Syncfusion provides QTP add-in that contains custom libraries, that help UFT or QTP to recognize Syncfusion controls. These custom libraries are built with the help of .NET add-in extensibility.
+
+OpenText Functional Testing (UFT), formerly known as HP QuickTest Professional (QTP) and UFT One, is an automated testing tool used to test various software applications and environments.
+
+Syncfusion provides a QTP add-in containing custom libraries that enable OpenText Functional Testing to recognize and interact with Syncfusion WPF controls. These libraries are developed using .NET Add-in Extensibility.
 
 ## Prerequisites and Compatibility
 
 ### Prerequisites
-The prerequisites are tabulated in the following table.
+The following table lists the prerequisites for testing Syncfusion WPF controls using OpenText Functional Testing.
 <table>
 <tr>
 <td>
 Testing Environments
 </td>
 <td>
-QuickTest Professional of version 9.5 and above or UFT
-QuickTest Professional .NET add-in or UFT
+OpenText Functional Testing (UFT) versions 24.2, 24.4, 25.2, 26.1, 26.3, or later, with the .NET Add-in installed and enabled.
 </td>
 </tr>
 <tr>
@@ -28,7 +30,7 @@ QuickTest Professional .NET add-in or UFT
 .NET Framework
 </td>
 <td>
-.NET Framework of version 3.5 , 4.0,  4.5 , 4.5.1 or 4.6
+.NET Framework 4.6, 4.7 or later, as supported by the selected UFT version.
 </td>
 </tr>
 <tr>
@@ -36,26 +38,21 @@ QuickTest Professional .NET add-in or UFT
 Other Requirement
 </td>
 <td>
-Essential Studio (User Interface edition – WPF) of the same version as the Essential QTP Add-on.
+Syncfusion Essential Studio WPF and the corresponding Essential QTP Add-on must be of the same version.
 </td>
 </tr>
 </table>
 
 ### Compatibility
-<table>
-<tr>
-<td>
-Operating Systems
-</td>
-<td>
-Microsoft Windows XP
-Microsoft Windows Vista
-Microsoft Windows 7
-Microsoft Windows 8.1
-Microsoft Windows 10
-</td>
-</tr>
-</table>
+The following table lists the operating systems supported by recent versions of OpenText Functional Testing.
+
+| Operating Systems | Supported Versions |
+|---|---|
+| Microsoft Windows 11 (64-bit) | 21H2, 22H2, 23H2, 24H2, and 25H2 |
+| Microsoft Windows 10 (32-bit and 64-bit) | 21H1, 21H2, and 22H2 |
+| Microsoft Windows Server | 2016, 2019, 2022, and 2025 |
+
+N> Operating system compatibility varies depending on the UFT version. Windows 11 version 25H2 is supported by UFT 26.3 but is not listed for UFT 25.2. Windows 10 remains listed in the UFT compatibility matrix, although OpenText has announced that maintenance for Windows 10 compatibility will cease in an upcoming release. For detailed compatibility information, refer to the official [OpenText Functional Testing Support Matrix](https://admhelp.microfocus.com/uft/en/latest/UFT_Help/Content/Landing_Pages/pam.htm).
 
 ## Installation
 You can download the QTP Essential Test Studio and install using the below steps,
@@ -109,17 +106,17 @@ During UFT installation, you must select the .NET Add-in and ALM Plugin using th
 You need to configure Syncfusion add-in assemblies based on the framework version of the application that you are trying to automate. 
 For example, below are the steps to configure the custom add-in assemblies of syncfusion for SfDataGrid.
 
-1. You need to ensure that **Syncfusion.cfg**, **ConfigFile.xsd** and **SyncfusionTestObjects.xml** files are in the following location,
+1. You need to ensure that **Syncfusion.cfg**, **`ConfigFile.xsd`** and **SyncfusionTestObjects.xml** files are in the following location,
 C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF\Syncfusion
 C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF
 
 2. Also, ensure that **Syncfusion.SfGridQTP.WPF.dll and Syncfusion.GridExt.WPF.dll** are in the following location,
 C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF\Syncfusion
 
-3. When your system does not contain **Syncfusion.cfg**, **ConfigFile.xsd** and **SyncfusionTestObjects.xml** files in the above mentioned location, you have to copy the files from the below location based on the framework version of the application you are trying to automate.
+3. When your system does not contain **Syncfusion.cfg**, **`ConfigFile.xsd`** and **SyncfusionTestObjects.xml** files in the above mentioned location, you have to copy the files from the below location based on the framework version of the application you are trying to automate.
 C:\Program Files (x86)\Syncfusion\Essential QTP\{{ site.releaseversion }}\WPF\Assemblies\
 
-N> The Syncfusion Add-in will appear in the OpenText Functional Testing – Add-in Manager window when launching OpenText Functional Testing only if the required files (**Syncfusion.cfg**, **ConfigFile.xsd** and **SyncfusionTestObjects.xml**) are present in the appropriate locations mentioned below:
+N> The Syncfusion Add-in will appear in the OpenText Functional Testing – Add-in Manager window when launching OpenText Functional Testing only if the required files (**Syncfusion.cfg**, **`ConfigFile.xsd`** and **SyncfusionTestObjects.xml**) are present in the appropriate locations mentioned below:
 C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF\Syncfusion
 C:\Program Files (x86)\OpenText\Functional Testing\dat\Extensibility\WPF
 
