@@ -69,7 +69,7 @@ Add the hosted Streamable HTTP endpoint to your MCP client configuration. The ta
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-wpf-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -83,7 +83,7 @@ Add the hosted Streamable HTTP endpoint to your MCP client configuration. The ta
 // For BoldCreate desktop application create a `.boldcreate/mcp.json` file in the root of your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-wpf-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -140,7 +140,7 @@ Create a configuration file in your project folder to install the local server f
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-wpf-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -160,7 +160,7 @@ Create a configuration file in your project folder to install the local server f
 // For BoldCreate desktop application create a `.boldcreate/mcp.json` file in the root of your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-wpf-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -237,7 +237,7 @@ You can install the Syncfusion WPF MCP server as a local tool without a global i
 
     ````json
     {
-      "servers": {
+      "mcpServers": {
         "sf-wpf-mcp": {
           "type": "stdio",
           "command": "dotnet",
