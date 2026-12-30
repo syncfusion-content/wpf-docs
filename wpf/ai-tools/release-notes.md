@@ -17,7 +17,7 @@ This document provides information about the changes and new features included i
 
 **Features**
 
-- Introduced remote HTTPS support for the Syncfusion WPF MCP Server through a Streamable HTTP endpoint.
+- Introduced remote HTTPS support for the Syncfusion MCP Server through a Streamable HTTP endpoint.
 - Added browser-based OAuth sign-in for supported MCP clients through Google, Microsoft, and Syncfusion Identity.
 - Added API-key access for CI and headless agents.
 - Added upgrade tools and the guided upgrade prompt for package migration planning, including `get_upgrade_versions`, `get_upgrade_guide`, and `upgrade_syncfusion`.
