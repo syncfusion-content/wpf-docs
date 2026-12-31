@@ -21,11 +21,8 @@ Run `sfdotnet new`, or select **Create a new project** from the main menu. The W
 
     * .NET 10 (`net10.0`), the default
     * .NET 11 (`net11.0`)
-    * .NET 9 (`net9.0`)
-    * .NET 8 (`net8.0`)
     * .NET Framework 4.8 (`net48`)
     * .NET Framework 4.7 (`net47`)
-    * .NET Framework 4.6.2 (`net462`)
 
 4. **Project location and name:** Enter the parent directory and the project name. The default locations are `%USERPROFILE%\source\repos` on Windows and `~/Projects` on Linux and macOS. The suggested name is `SyncfusionWpfApp`, and the first available numeric suffix is used when the destination name collides.
 
@@ -113,7 +110,7 @@ dotnet run --project ./MyApp/MyApp.csproj
 
 On Linux and macOS, use `--post-action generate` when creating the project. The CLI explains that building and running WPF applications requires a supported Windows environment, and file generation remains available.
 
-N> Modern WPF projects (`net8.0` and later) use `EnableWindowsTargeting`, so restore works on other hosts, but building and launching require Windows. .NET Framework projects (`net462`, `net47`, `net48`) require Visual Studio MSBuild with the .NET desktop workload.
+N> Modern WPF projects (`net10.0` and later) use `EnableWindowsTargeting`, so restore works on other hosts, but building and launching require Windows. .NET Framework projects (`net47`, `net48`) require Visual Studio MSBuild with the .NET desktop workload.
 
 ## Creation options
 
