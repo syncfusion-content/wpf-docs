@@ -198,6 +198,72 @@ private void IntegerTextBox_ValueChanged(DependencyObject d, DependencyPropertyC
 {% endhighlight %}
 {% endtabs %}
 
+## Configuring valueUpdateModes
+
+You can update the `Value` property of the WPF IntegerTextBox either immediately when the text changes or only when the user presses Enter or the control loses focus using the `ValueUpdateMode` property. The values of `ValueUpdateMode` are `Immediate` and `EnterOrLostFocus`. The default value is `Immediate`.
+
+### Value update modes
+
+When `ValueUpdateMode` is set to `Immediate`, the `Value` property updates and the `ValueChanged` event fires immediately as the user types, pastes, or edits text.
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:syncfusion="http://schemas.syncfusion.com/wpf">
+    <syncfusion:IntegerTextBox x:Name="integerTextBox"
+                               Width="150"
+                               Height="25"
+                               Value="50"
+                               ValueUpdateMode="Immediate"
+                               ValueChanged="IntegerTextBox_ValueChanged" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Windows.Shared;
+
+IntegerTextBox integerTextBox = new IntegerTextBox();
+integerTextBox.Width = 150;
+integerTextBox.Height = 25;
+integerTextBox.Value = 50;
+integerTextBox.ValueUpdateMode = ValueUpdateMode.Immediate;
+integerTextBox.ValueChanged += IntegerTextBox_ValueChanged;
+
+{% endhighlight %}
+{% endtabs %}
+
+When `ValueUpdateMode` is set to `EnterOrLostFocus`, typed input is held as a pending edit and `Value` updates only when the user presses Enter or when the control loses focus. 
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:syncfusion="http://schemas.syncfusion.com/wpf">
+    <syncfusion:IntegerTextBox x:Name="integerTextBox"
+                               Width="150"
+                               Height="25"
+                               Value="50"
+                               ValueUpdateMode="EnterOrLostFocus"
+                               ValueChanged="IntegerTextBox_ValueChanged" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Windows.Shared;
+
+IntegerTextBox integerTextBox = new IntegerTextBox();
+integerTextBox.Width = 150;
+integerTextBox.Height = 25;
+integerTextBox.Value = 50;
+integerTextBox.ValueUpdateMode = ValueUpdateMode.EnterOrLostFocus;
+integerTextBox.ValueChanged += IntegerTextBox_ValueChanged;
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Setting the Null value
 
  By default, the `WPF Integer TextBox` control will display zero value when the `Value` is set to `null`. You can use the [NullValue](https://help.syncfusion.com/cr/wpf/Syncfusion.Windows.Shared.IntegerTextBox.html#Syncfusion_Windows_Shared_IntegerTextBox_NullValue) and [UseNullOption](https://help.syncfusion.com/cr/wpf/Syncfusion.Windows.Shared.EditorBase.html#Syncfusion_Windows_Shared_EditorBase_UseNullOption) properties to show the null or any other value instead of zero.
